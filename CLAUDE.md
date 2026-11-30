@@ -31,9 +31,15 @@ python -m publish.generate_chips
 python -m publish.generate_captions
 python -m publish.make_ice_bg                        # regenerate Hart_Ice_bg.png (then make_bubble_bg)
 python -m publish.make_bubble_bg [--preview <png>]   # regenerate bubble background/overlay/slots
+
+# Board checks (checks/)
+python -m checks.run_checks [--outdir DIR] [--as-of YYYY-MM-DD]       # on a board --no-publish wrote
+python Models/nhl_predict_current.py --publish-only                   # publish a checked board (the workflow)
+python Models/nhl_predict_current.py --outdir <scratch> --skip-checks # local only: no checks, no publish gate
+python -m tests.replay_pca --outdir <scratch>   # stale site, stale stats, join miss: all must FAIL
 ```
 
-There are no tests or linters. `ANTHROPIC_API_KEY` enables chips, Whys and the caption; without it they are skipped with a warning. `STINGER_ASSETS_DIR` overrides the default `../stinger-assets` for headshots/logos.
+Tests: `python -m pytest tests/` (reel story/script and the board checks). No linters. `ANTHROPIC_API_KEY` enables chips, Whys and the caption; without it they are skipped with a warning. `STINGER_ASSETS_DIR` overrides the default `../stinger-assets` for headshots/logos.
 
 ## Pipeline Architecture
 
@@ -150,6 +156,32 @@ week's rank (no fade-ins), the rank flips by 0.8 s, and the reel ends on a comme
   script (four beats, `question`, caption, hashtags); it writes `reel_<name>.*` beside the weekly files. Upload the
   MP4 by hand. `story_kaprizov_wk08.json` (Week 8, the first reel) uses the old five-beat script and is history.
 
+## Board checks (`checks/`, Nov 2026, port of nfl/nba-awards-predictor's)
+
+Added after MLB's 2026 board missed Pete Crow-Armstrong (the eventual unanimous MVP) until Aug 5: an exclusion bug
+plus stale data that nothing noticed. Three checks run between scoring and publishing; a FAIL blocks publishing, a
+WARN never does. Knobs are "Board checks" in `config.py`. The independent source is the NHL's own API
+(Hockey-Reference is the model's feed).
+- `freshness.py`: `stats_through` may trail the last date whose regular-season games are all final on the NHL
+  scoreboard (`api-web.nhle.com/v1/score/{date}`) by at most `FRESHNESS_MAX_LAG_DAYS` (1), and the stats' sha256
+  must differ from the previous run's once newer games are final. Scoreboard down: WARN plus a calendar fallback.
+- `exclusions.py`: `nhl_predict_current.py` logs every drop through `ExclusionLog.drop` (table cleaning, the goalie
+  split, the standings join, the games share). Hockey-Reference has no player ids, so `player_key` is the id.
+  Configured: `min_team_game_share`, `manual` (`EXCLUDE_PLAYERS`, keyed by player_key), `table_header_row`,
+  `league_average_row`, `goalie_on_skater_page` (the goalies page has his real row). Anything else
+  (`team_record_join_miss`, which used to be a printed warning only; `goalie_missing_from_goalie_page`;
+  `missing_stats`; `zero_team_games`) is a WARN, and a FAIL for a player on last week's board (matched by key, or
+  the key's name part for a trade). **A new filter in the live table must go through `log.drop`.**
+- `coverage.py`: top 5 in points and goals (skaters) and save % (goalies with ≥ 60% of the most games any goalie has
+  played) from the NHL stats REST API; `VGK` → `VEG`. FAIL: excluded for an unconfigured reason or not in the feed.
+  RULE: a configured exclusion. WARN: points leader ranked > 15; goals and save % are presence-only (19 finished
+  seasons: rank 15 for every stat warned every season, since goal scorers on weak teams and goalies rank low).
+- Outputs in `predictions/{season}/checks/`; `--publish-only` refuses unless the checks passed for this exact board
+  (week + updated_utc). No week replay (Hockey-Reference is season-to-date), so `tests/replay_pca.py` moves
+  stats_through back a week. The weekly summary reaches Jeff in the social-draft email. On a FAIL there's no
+  draft, so stinger-website's social-drafts job finds the failed run by its "Board check failed" annotations
+  (`run_checks.emit` prints them as `::error` lines; keep that title) and emails it. This repo has no Resend secrets.
+
 ## stinger-assets contract
 
 Headshots: `nhl/headshots/{player_key}.png` (600×436). Logos: `nhl/logos/{team}.png`, lowercase Hockey-Reference codes, except `LAK` → `la.png` (`publish/stats.py: LOGO_CODES`). The runner is case-sensitive; Windows isn't. stinger-assets' `scripts/merge_candidates.py` must list `nhl-awards-predictor/main/predictions/nhl_candidates.csv`. Its `sync_espn_headshots.py` needs NHL team aliases (Hockey-Reference → ESPN: `LAK→LA, NJD→NJ, SJS→SJ, TBL→TB, UTA→UTAH, VEG→VGK`) for team-narrowed matching.
@@ -171,8 +203,10 @@ All data comes from Hockey-Reference.com with exponential backoff for 429/5xx. `
 ## Automation
 
 `.github/workflows/nhl_predict.yml` is started Thursdays at 15:17 UTC, October–April, by the stinger-scheduler Cloudflare Worker (`stinger-website/scheduler`); its own cron (Thursdays 17:17 UTC) is a late backup. Plus manual dispatch:
-1. Checks out stinger-assets as a sibling (`STINGER_ASSETS_DIR`) and runs `nhl_predict_current.py` on Python 3.12.
-2. Fails if the top-10 board is empty. The script itself also exits non-zero before writing a short board.
+1. Checks out stinger-assets as a sibling (`STINGER_ASSETS_DIR`) and scores with `nhl_predict_current.py --no-publish` on Python 3.12.
+2. Fails if the top-10 board is empty. The script itself also exits non-zero before writing a short board. Then runs
+   the board checks (`python -m checks.run_checks`; a FAIL stops every later step and uploads `checks/` as an
+   artifact; stinger-website emails the failure) and publishes with `--publish-only`.
 3. Copies the Sheet CSVs to `pages/` and uploads the CSV/PNG/TXT outputs as run artifacts.
 4. Commits `pages/` and `predictions/` (plus `git add -f` of `.prev_board_hart.csv`) with `[skip ci]`.
 

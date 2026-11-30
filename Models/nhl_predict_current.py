@@ -21,12 +21,17 @@ Pipeline
 6. publish/board.py → predictions/{season}/ weekly board, movement, headshot
    candidates, chips/Whys, board + bubble graphics, carousel caption.
 
+7. Board checks (checks/) between scoring and publishing: a FAIL stops before anything publishes.
+
 Run:
-    python Models/nhl_predict_current.py
-    python Models/nhl_predict_current.py --outdir <scratch> --no-publish   # dry run
+    python Models/nhl_predict_current.py                                   # score, checks, publish
+    python Models/nhl_predict_current.py --outdir <scratch> --no-publish   # dry run (score only)
+    python Models/nhl_predict_current.py --publish-only                    # publish a checked board (workflow)
+    python Models/nhl_predict_current.py --outdir <scratch> --skip-checks  # local only
 """
 
 import argparse
+import hashlib
 import sys
 import time
 from datetime import date, datetime, timezone
@@ -43,8 +48,11 @@ from hart_common import (
     hart_scores, parse_standings, project_to_pace, team_abbr,
 )
 from config import (
-    DATA_PROCESSED, MIN_TEAM_GAME_SHARE, MODEL_REG_PATH, MODEL_TOP5_PATH, SEASON_END_YEAR,
+    CHECKS_DIRNAME, DATA_PROCESSED, EXCLUDE_PLAYERS, MIN_TEAM_GAME_SHARE, MODEL_REG_PATH, MODEL_TOP5_PATH,
+    PREDICTIONS, SEASON_END_YEAR,
 )
+from checks.exclusions import ExclusionLog
+from publish.board import BOARD_COLS, headshot_key, publish_board, publish_checked
 
 DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
 DATA_PROCESSED_DIR = DATA_PROCESSED
@@ -180,11 +188,14 @@ def parse_toi_to_minutes(value):
 # ============================================================================
 
 
-def _clean_player_table(df: pd.DataFrame) -> pd.DataFrame:
+def _clean_player_table(df: pd.DataFrame, log: ExclusionLog | None = None) -> pd.DataFrame:
     """Drop header/league-average rows, fix names, map teams, one row per player."""
+    log = log if log is not None else ExclusionLog()
     df = _normalize_team_column(df)
-    df = df[df["Player"].notna() & (df["Player"].astype(str).str.strip().str.lower() != "player")]
-    df = df[~df["Player"].astype(str).str.lower().str.contains("league|lgavg|average")]
+    df = log.drop(df, df["Player"].notna() & (df["Player"].astype(str).str.strip().str.lower() != "player"),
+                  "table_header_row", "repeated header / blank row")
+    df = log.drop(df, ~df["Player"].astype(str).str.lower().str.contains("league|lgavg|average"),
+                  "league_average_row", "league-average summary row")
     df["Player"] = (
         df["Player"].apply(fix_name_encoding).astype(str).str.replace("*", "", regex=False).str.strip()
     )
@@ -192,10 +203,10 @@ def _clean_player_table(df: pd.DataFrame) -> pd.DataFrame:
     return collapse_multi_team(df)
 
 
-def get_current_skaters(season_year: int) -> pd.DataFrame:
+def get_current_skaters(season_year: int, log: ExclusionLog | None = None, keep_goalies: bool = False) -> pd.DataFrame:
     """
     Current-season skater stats from Hockey-Reference (season end year, e.g. 2027
-    for 2026–27). Goalies are dropped here; their row comes from the goalies page.
+    for 2026–27). Goalies are dropped here (unless keep_goalies); their row comes from the goalies page.
     """
     url = f"https://www.hockey-reference.com/leagues/NHL_{season_year}_skaters.html"
     tables = pd.read_html(StringIO(fetch_html(url)))
@@ -214,13 +225,13 @@ def get_current_skaters(season_year: int) -> pd.DataFrame:
             f"[ERROR] Could not find a skater stats table with Player/G/A/PTS for {season_year}"
         )
 
-    df = _clean_player_table(chosen.copy())
+    df = _clean_player_table(chosen.copy(), log)
     if "Pos" not in df.columns:
         df["Pos"] = ""
-    return df[df["Pos"] != "G"].copy()
+    return df.copy() if keep_goalies else df[df["Pos"] != "G"].copy()
 
 
-def get_current_goalies(season_year: int) -> pd.DataFrame:
+def get_current_goalies(season_year: int, log: ExclusionLog | None = None) -> pd.DataFrame:
     """Fetch current-season goalie stats from Hockey-Reference."""
     url = f"https://www.hockey-reference.com/leagues/NHL_{season_year}_goalies.html"
     tables = pd.read_html(StringIO(fetch_html(url)))
@@ -231,7 +242,7 @@ def get_current_goalies(season_year: int) -> pd.DataFrame:
     if "Player" not in df.columns:
         raise ValueError(f"[ERROR] Goalie table missing 'Player' column for {season_year}")
 
-    df = _clean_player_table(df)
+    df = _clean_player_table(df, log)
     df["Pos"] = "G"
     return df
 
@@ -266,12 +277,28 @@ def get_season_calendar(season_year: int) -> tuple[date, date]:
 # ============================================================================
 
 
-def build_current_season_df(season_year: int) -> pd.DataFrame:
-    """All eligible players with actual season-to-date stats and engineered features."""
-    print(f"[INFO] Building current season dataset for {season_year}...")
+def _with_keys(df: pd.DataFrame) -> pd.DataFrame:
+    return df.assign(player_key=[headshot_key(str(n), str(t)) for n, t in zip(df["Player"], df["Team"].fillna(""))])
 
-    skaters = get_current_skaters(season_year)
-    goalies = get_current_goalies(season_year)
+
+def build_current_season_df(season_year: int, log: ExclusionLog | None = None, info: dict | None = None
+                            ) -> pd.DataFrame:
+    """All eligible players with actual season-to-date stats and engineered features.
+    Every player dropped on the way is recorded in `log` (checks/exclusions.py) with the rule;
+    `info` gets the feed fingerprint for the freshness check."""
+    print(f"[INFO] Building current season dataset for {season_year}...")
+    log = log if log is not None else ExclusionLog()
+
+    goalies = _with_keys(get_current_goalies(season_year, log))
+    skaters = _with_keys(get_current_skaters(season_year, log, keep_goalies=True))
+    # Goalies also appear on the skaters page; their row comes from the goalies page. One missing there would vanish.
+    on_goalie_page = skaters["Player"].isin(set(goalies["Player"]))
+    g_rows = skaters[skaters["Pos"] == "G"]
+    log.drop(g_rows, ~on_goalie_page[g_rows.index], "goalie_on_skater_page",
+             "goalie rows come from the goalies page")
+    log.drop(g_rows, on_goalie_page[g_rows.index], "goalie_missing_from_goalie_page",
+             "goalie on the skaters page but not the goalies page", None, configured=False)
+    skaters = skaters[skaters["Pos"] != "G"]
     players = pd.concat([skaters, goalies], ignore_index=True, sort=False)
     players["Season"] = season_year
     players["Player_clean"] = players["Player"]
@@ -284,15 +311,28 @@ def build_current_season_df(season_year: int) -> pd.DataFrame:
     if "ATOI" in players.columns:
         players["ATOI_min"] = players["ATOI"].apply(parse_toi_to_minutes)
 
-    no_team = players["team_gp"].isna()
-    if no_team.any():
-        print(f"[WARN] {int(no_team.sum())} player(s) without a team record dropped: "
-              f"{players.loc[no_team, ['Player', 'Team']].head(10).values.tolist()}")
-    players = players[~no_team & (players["team_gp"] > 0)]
-    eligible = players["GP"] / players["team_gp"] >= MIN_TEAM_GAME_SHARE
-    print(f"[INFO] {int(eligible.sum())} of {len(players)} players eligible "
-          f"(GP >= {MIN_TEAM_GAME_SHARE:.0%} of team games)")
-    return players[eligible].reset_index(drop=True)
+    # Each filter logs who it drops (checks/exclusions.py). A missing team record used to be a printed warning only.
+    total = len(players)
+    if info is not None:
+        info.update(feed_fingerprint(players))
+    players = log.drop(players, ~players["player_key"].isin(list(EXCLUDE_PLAYERS)), "manual", "EXCLUDE_PLAYERS")
+    players = log.drop(players, players["team_gp"].notna(), "team_record_join_miss",
+                       "no standings row for his team (Team join)", None, configured=False)
+    players = log.drop(players, players["team_gp"] > 0, "zero_team_games", "team_gp is 0", None, configured=False)
+    players = log.drop(players, players["GP"].notna(), "missing_stats", "games played blank", None, configured=False)
+    players = log.drop(players, players["GP"] / players["team_gp"] >= MIN_TEAM_GAME_SHARE, "min_team_game_share",
+                       "MIN_TEAM_GAME_SHARE", MIN_TEAM_GAME_SHARE)
+    print(f"[INFO] {len(players)} of {total} players eligible (GP >= {MIN_TEAM_GAME_SHARE:.0%} of team games)")
+    return players.reset_index(drop=True)
+
+
+def feed_fingerprint(players: pd.DataFrame) -> dict:
+    """What the freshness check compares between runs: rows, player-games, a hash of the scored inputs."""
+    cols = [c for c in ["player_key", "GP", "G", "A", "PTS", "+/-", "SOG", "PPG", "W", "L", "SV", "GA",
+                        "team_gp", "W_team", "L_team"] if c in players.columns]
+    t = players[cols].sort_values("player_key").round(4)
+    return {"rows": int(len(players)), "player_games": int(pd.to_numeric(players["GP"], errors="coerce").sum()),
+            "stats_sha256": hashlib.sha256(t.to_csv(index=False).encode()).hexdigest()}
 
 
 def export_flat_block(
@@ -379,7 +419,8 @@ def export_flat_block(
 # ============================================================================
 
 
-def predict_current_hart_v2(season_year: int, top_k_softmax: int = 25):
+def predict_current_hart_v2(season_year: int, top_k_softmax: int = 25, log: ExclusionLog | None = None,
+                            info: dict | None = None):
     """
     v2 Hart prediction pipeline using:
       - Regression on vote_share (hart_vote_reg_v2.pkl)
@@ -394,7 +435,7 @@ def predict_current_hart_v2(season_year: int, top_k_softmax: int = 25):
     reg_model = joblib.load(MODEL_REG_PATH)
     clf_model = joblib.load(MODEL_TOP5_PATH)
 
-    df_current = build_current_season_df(season_year)
+    df_current = build_current_season_df(season_year, log, info)
     if df_current.empty:
         # Fail loudly — never overwrite the last good board with an empty one.
         raise SystemExit(f"ERROR: no eligible players for {season_year}; nothing written.")
@@ -448,15 +489,80 @@ def main() -> None:
                         help="write the weekly board here instead of predictions/{season}/")
     parser.add_argument("--no-publish", action="store_true",
                         help="board CSVs only: skip candidates, chips, graphics and caption")
+    parser.add_argument("--publish-only", action="store_true",
+                        help="publish the board already written (by --no-publish), once its checks passed")
+    parser.add_argument("--skip-checks", action="store_true",
+                        help="LOCAL RUNS ONLY: skip the board checks and the publish gate")
     args = parser.parse_args()
+    if args.publish_only:
+        publish_only(Path(args.outdir or PREDICTIONS / str(SEASON_END_YEAR)), args.outdir,
+                     checks=not args.skip_checks)
+    else:
+        run(args.outdir, publish=not args.no_publish, checks=not args.skip_checks)
 
+
+def run(outdir: Path | None = None, publish: bool = True, checks: bool = True) -> None:
+    """Score and write the board + the checks' inputs. With publish, run the board checks (unless
+    checks=False), then publish."""
+    out = Path(outdir or PREDICTIONS / str(SEASON_END_YEAR))
     print(f"[INFO] Running Hart v2 prediction for season ending {SEASON_END_YEAR}")
     first_game, through = get_season_calendar(SEASON_END_YEAR)
-    scored = predict_current_hart_v2(SEASON_END_YEAR)
+    log, info = ExclusionLog(), {}
+    scored = predict_current_hart_v2(SEASON_END_YEAR, log=log, info=info)
 
-    from publish.board import publish_board
-    publish_board(scored, SEASON_END_YEAR, first_game, through,
-                  outdir=args.outdir, publish=not args.no_publish)
+    board = publish_board(scored, SEASON_END_YEAR, first_game, through, outdir=outdir, publish=False)
+    write_check_inputs(out, scored, log, info, SEASON_END_YEAR, int(board["week"].iloc[0]), through,
+                       str(board["updated_utc"].iloc[0]))
+    if publish:
+        if not checks:
+            print("  [WARN] --skip-checks: board checks skipped (local runs only).")
+        else:
+            from checks import run_checks
+            report = run_checks.run(out)
+            print((out / CHECKS_DIRNAME / "checks_latest.md").read_text(encoding="utf-8"))
+            if report["status"] == "FAIL":
+                raise SystemExit("Board checks FAILED: not publishing. Fix the cause, or --skip-checks locally.")
+        publish_checked(board, SEASON_END_YEAR, outdir)
+
+
+def write_check_inputs(outdir: Path, scored: pd.DataFrame, log: ExclusionLog, info: dict, season: int,
+                       week: int, through: date, updated_utc: str) -> None:
+    """checks/: pool_latest.csv (every eligible player, ranked), exclusions_latest.csv, inputs_latest.json.
+    inputs_latest.json keeps the previous run's fingerprint (`previous_run`) for the unchanged-data check."""
+    import json
+    cdir = outdir / CHECKS_DIRNAME
+    cdir.mkdir(parents=True, exist_ok=True)
+    pool = pd.DataFrame({"rank": scored["Hart_Rank"], "player_id": scored["player_key"],
+                         "player_key": scored["player_key"], "player_name": scored["Player"],
+                         "team": scored["Team"], "position": scored["Pos"], "games": scored["GP"],
+                         "team_games": scored["team_gp"], "model_score": scored["Hart_FinalScore"].round(6)})
+    pool.to_csv(cdir / "pool_latest.csv", index=False)
+    excl = log.frame()
+    excl.to_csv(cdir / "exclusions_latest.csv", index=False)
+    path = cdir / "inputs_latest.json"
+    previous = None
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf-8"))
+        previous = {k: old.get(k) for k in ("week", "stats_through", "stats_sha256", "rows", "updated_utc")}
+    data = {"season": season, "week": week, "stats_through": through.isoformat(), "updated_utc": updated_utc,
+            **info, "previous_run": previous}
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    counts = excl.groupby("reason").size().sort_values(ascending=False) if len(excl) else pd.Series(dtype=int)
+    print(f"Exclusions -> {cdir / 'exclusions_latest.csv'}: "
+          + (", ".join(f"{r} {n}" for r, n in counts.items()) or "none"))
+
+
+def publish_only(out: Path, outdir: Path | None, checks: bool = True) -> None:
+    """The workflow's publish step: publish the board --no-publish wrote, once its checks passed."""
+    if checks:
+        from checks.run_checks import gate
+        g = gate(out)
+        if g.status == "FAIL":
+            raise SystemExit("ERROR: not publishing. " + " ".join(m["text"] for m in g.messages))
+    board = pd.read_csv(out / "board_hart_latest.csv")[BOARD_COLS]
+    board[["chips", "why_blurb"]] = board[["chips", "why_blurb"]].fillna("")
+    print(f"Publishing {SEASON_END_YEAR} week {int(board['week'].iloc[0])} ({len(board)} deep) from {out}")
+    publish_checked(board, SEASON_END_YEAR, outdir)
 
 
 if __name__ == "__main__":

@@ -12,6 +12,9 @@
 #          chips, board + bubble PNGs, carousel caption
 #        predictions/nhl_candidates.csv (stinger-assets headshot sync)
 #   4. Fails loudly if the top-10 board is empty
+#   4b. Board checks (checks/): freshness, exclusion log, independent coverage (NHL API). Scoring
+#      (--no-publish), checks, then publishing (--publish-only) are separate steps; a FAIL stops
+#      everything after it (publish, reel, pages/ feed, commit); stinger-website emails it. WARNs never block.
 #   5. Renders the weekly reel (MP4 + narration script) and uploads the MP4 to the
 #      "reel-latest" release; both steps are continue-on-error
 #   6. Uploads CSVs + PNGs + caption + reel as artifacts
@@ -105,12 +108,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run current-season predictions (v2) + weekly board
-        run: python Models/nhl_predict_current.py
+      # Scoring only: board CSVs, the legacy Sheet files (Data/Processed) and the checks' inputs
+      # (predictions/{year}/checks/). Nothing is published yet.
+      - name: Score the weekly board
+        run: python Models/nhl_predict_current.py --no-publish
         env:
           PYTHONIOENCODING: utf-8
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          STINGER_ASSETS_DIR: ${{ github.workspace }}/stinger-assets
 
       # nhl_predict_current exits non-zero before writing on an empty or short board;
       # this double-checks the file it wrote so a silent regression can't publish a header-only CSV.
@@ -124,6 +127,23 @@ jobs:
             echo "::error::Top-10 Hart board is empty"
             exit 1
           fi
+
+      # Freshness, exclusion log, independent coverage (checks/, against the NHL's own API). A FAIL exits
+      # non-zero, so nothing below publishes (chips, graphics, reel, pages/ feed, commit); WARNs don't stop
+      # anything. The summary goes to this job's summary page; the weekly social-draft email carries it too.
+      # Never --skip-checks here.
+      - name: Board checks
+        id: checks
+        run: python -m checks.run_checks
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Publish (candidates, chips, graphics, caption)
+        run: python Models/nhl_predict_current.py --publish-only
+        env:
+          PYTHONIOENCODING: utf-8
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STINGER_ASSETS_DIR: ${{ github.workspace }}/stinger-assets
 
       # A player new to the slides (ranks 1-15) has no headshot until stinger-assets' daily sync, which only
       # sees him after this run commits. Fetch any missing ones now (this sport's ESPN rosters only, ~25 s;
@@ -216,3 +236,14 @@ jobs:
             git commit -m "Automated NHL predictions update $(date -u +'%Y-%m-%d %H:%M UTC') [skip ci]"
             git push
           fi
+
+      # A FAIL means no commit, so no social draft. stinger-website's social-drafts job finds this failed run (the
+      # checks step's "Board check failed" annotations) and emails it, so this repo needs no Resend secrets.
+      # Keep checks/ as a run artifact for the details.
+      - name: Upload the failed checks
+        if: failure() && steps.checks.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: nhl-checks-${{ github.run_number }}
+          path: predictions/*/checks/
+          retention-days: 90

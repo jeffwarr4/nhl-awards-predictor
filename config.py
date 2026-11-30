@@ -105,3 +105,54 @@ REEL_TEAM_SWING = 0.25
 # Players fans know by a short name: saying it counts as saying the full name (accents don't matter).
 REEL_NICKNAMES: dict = {}
 ARCHIVES_TO_KEEP = 4
+
+# ── Board checks (checks/) ────────────────────────────────────────
+# Three guardrails run after scoring and before anything publishes (chips, graphics, legacy feed, commit, reel),
+# added Nov 2026 after MLB's 2026 board missed Pete Crow-Armstrong (the eventual unanimous MVP) until Aug 5: an
+# exclusion bug plus stale data that nothing noticed. Port of nfl/nba-awards-predictor's checks. A FAIL stops the
+# publish steps; WARNs are listed for review and never block. Outputs: predictions/{season}/checks/.
+# `--skip-checks` is for local runs only. The independent source is the NHL's own API (the model reads
+# Hockey-Reference).
+CHECKS_DIRNAME = "checks"
+CHECKS_CACHE   = DATA_RAW / "checks_cache"   # independent-source responses, per fetch date (gitignored)
+
+# 1. Freshness: stats_through (Hockey-Reference's schedule) may trail the last date whose regular-season games are
+# all final on the NHL's scoreboard by at most this many days; and the stats must change once newer games are final.
+FRESHNESS_MAX_LAG_DAYS      = 1
+FRESHNESS_SCOREBOARD_URL    = "https://api-web.nhle.com/v1/score/{iso_date}"
+FRESHNESS_LOOKBACK_DAYS     = 14   # covers the All-Star / international break
+FRESHNESS_FALLBACK_MAX_DAYS = 5    # scoreboard down: WARN if stats_through is older than this (wall clock)
+FRESHNESS_CROSSCHECK_GAMES  = 1    # WARN if the NHL shows this many more games for most matched leaders
+
+# 2. Exclusions: every player dropped from the pool is logged with the rule. Configured: MIN_TEAM_GAME_SHARE, this
+# list (player_key -> reason; Hockey-Reference tables have no player id), repeated header / league-average rows, and
+# goalies' rows on the skaters page (their row comes from the goalies page). Anything else (a standings join miss,
+# a goalie missing from the goalies page) is flagged, and FAILs for a player on last week's board.
+EXCLUDE_PLAYERS: dict = {}
+
+# 3. Coverage: top COVERAGE_TOP_N in points and goals (skaters) and save % (goalies with at least
+# COVERAGE_GOALIE_MIN_GP_SHARE of the most games any goalie has played; it scales through the season) from the NHL
+# stats API, matched to the model's pool by name + team.
+COVERAGE_SKATER_URL = ("https://api.nhle.com/stats/rest/en/skater/summary?limit={limit}"
+                       "&sort=%5B%7B%22property%22:%22{sort}%22,%22direction%22:%22DESC%22%7D%5D"
+                       "&cayenneExp=seasonId={season_id}%20and%20gameTypeId=2")
+COVERAGE_GOALIE_URL = ("https://api.nhle.com/stats/rest/en/goalie/summary?limit=-1"
+                       "&cayenneExp=seasonId={season_id}%20and%20gameTypeId=2")
+COVERAGE_FETCH_LIMIT = 50
+COVERAGE_STATS = {                 # stat: (label, source, field)
+    "points":   ("Points", "skater", "points"),
+    "goals":    ("Goals", "skater", "goals"),
+    "save_pct": ("Save %", "goalie", "savePct"),
+}
+COVERAGE_GOALIE_MIN_GP_SHARE = 0.60
+COVERAGE_TOP_N     = 5
+# WARN when a leader is in the pool but ranked below this, per stat; None = presence only (FAIL/RULE, never WARN).
+# Set Nov 2026 from 19 finished seasons (2008-2026): rank 15 for every stat warned every season (5 a season; goal
+# scorers on weak teams and goalies, which the model has no quality features for, rank low); points at 15 with goals
+# and save % presence-only warned in 6 of 19 seasons, 0.37 a season (e.g. St. Louis 2013, points leader at No. 43).
+COVERAGE_WARN_RANK = {"points": 15, "goals": None, "save_pct": None}
+COVERAGE_TEAM_CODES = {"VGK": "VEG"}   # NHL API -> Hockey-Reference
+COVERAGE_ALIASES: dict = {}            # NHL API name -> Hockey-Reference name
+CHECKS_USER_AGENT  = "awards-checks/1.0 (python-requests; weekly, a few requests)"
+CHECKS_REQUEST_GAP_S = 1.0
+CHECKS_TIMEOUT_S     = 20
