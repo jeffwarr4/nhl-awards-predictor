@@ -221,6 +221,19 @@ def publish_board(scored: pd.DataFrame, season: int, first_game: date, through: 
     return board
 
 
+def publish_checked(board: pd.DataFrame, season: int, outdir: Path | None = None) -> None:
+    """The publish half of publish_board, for a board whose checks passed (checks/): candidates, chips,
+    graphics, caption. `board` is the saved board (BOARD_COLS); week and stats_through come from it."""
+    default_out = PREDICTIONS / str(season)
+    outdir = Path(outdir or default_out)
+    # A dry run into another folder must not overwrite the live candidates feed.
+    candidates = CANDIDATES_CSV if outdir.resolve() == default_out.resolve() else outdir / CANDIDATES_CSV.name
+    week = int(board["week"].iloc[0])
+    through = date.fromisoformat(str(board["stats_through"].iloc[0]))
+    write_candidates(board, candidates)
+    publish_outputs(board, outdir, season, week, through)
+
+
 def publish_outputs(board: pd.DataFrame, outdir: Path, season: int, week: int, through: date) -> None:
     """Chips + bubble Whys (needs ANTHROPIC_API_KEY) → board CSVs get chips + why_blurb →
     board and bubble graphics → carousel caption (needs key)."""
