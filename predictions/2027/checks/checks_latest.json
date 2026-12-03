@@ -1,0 +1,311 @@
+{
+  "status": "PASS",
+  "sport": "NHL",
+  "season": 2027,
+  "week": 10,
+  "stats_through": "2026-12-02",
+  "as_of": "2026-12-03",
+  "checked_utc": "2026-12-03 15:18",
+  "board": {
+    "week": 10,
+    "updated_utc": "2026-12-03 15:18"
+  },
+  "thresholds": {
+    "FRESHNESS_MAX_LAG_DAYS": 1,
+    "COVERAGE_TOP_N": 5,
+    "COVERAGE_WARN_RANK": {
+      "points": 15,
+      "goals": null,
+      "save_pct": null
+    }
+  },
+  "checks": [
+    {
+      "name": "freshness",
+      "status": "PASS",
+      "summary": "Stats through 2026-12-02; the NHL's last completed games 2026-12-02 (lag 1 d)",
+      "messages": [
+        {
+          "level": "PASS",
+          "text": "Stats through 2026-12-02; the NHL's last completed games 2026-12-02."
+        }
+      ],
+      "details": {
+        "as_of": "2026-12-03",
+        "lag_days": 1,
+        "stats_through": "2026-12-02",
+        "independent_last_game": "2026-12-02"
+      }
+    },
+    {
+      "name": "exclusions",
+      "status": "PASS",
+      "summary": "402 excluded (min_team_game_share 321, goalie_on_skater_page 79, league_average_row 2); 0 unconfigured",
+      "messages": [],
+      "details": {
+        "counts": {
+          "min_team_game_share": 321,
+          "goalie_on_skater_page": 79,
+          "league_average_row": 2
+        },
+        "unconfigured": []
+      }
+    },
+    {
+      "name": "coverage",
+      "status": "PASS",
+      "summary": "15 leaders: 14 OK, 1 RULE",
+      "messages": [],
+      "details": {
+        "leaders": [
+          {
+            "stat": "Points",
+            "pos": 1,
+            "leader": "Connor McDavid",
+            "team": "EDM",
+            "value": 64,
+            "status": "OK",
+            "note": "rank 2",
+            "match": "name+team",
+            "model_name": "Connor McDavid"
+          },
+          {
+            "stat": "Points",
+            "pos": 2,
+            "leader": "Leon Draisaitl",
+            "team": "EDM",
+            "value": 51,
+            "status": "OK",
+            "note": "rank 9",
+            "match": "name+team",
+            "model_name": "Leon Draisaitl"
+          },
+          {
+            "stat": "Points",
+            "pos": 3,
+            "leader": "Kirill Kaprizov",
+            "team": "MIN",
+            "value": 50,
+            "status": "OK",
+            "note": "rank 4",
+            "match": "name+team",
+            "model_name": "Kirill Kaprizov"
+          },
+          {
+            "stat": "Points",
+            "pos": 4,
+            "leader": "Evan Bouchard",
+            "team": "EDM",
+            "value": 46,
+            "status": "OK",
+            "note": "rank 1",
+            "match": "name+team",
+            "model_name": "Evan Bouchard"
+          },
+          {
+            "stat": "Points",
+            "pos": 5,
+            "leader": "Kyle Connor",
+            "team": "WPG",
+            "value": 38,
+            "status": "OK",
+            "note": "rank 6",
+            "match": "name+team",
+            "model_name": "Kyle Connor"
+          },
+          {
+            "stat": "Goals",
+            "pos": 1,
+            "leader": "Leon Draisaitl",
+            "team": "EDM",
+            "value": 26,
+            "status": "OK",
+            "note": "rank 9",
+            "match": "name+team",
+            "model_name": "Leon Draisaitl"
+          },
+          {
+            "stat": "Goals",
+            "pos": 2,
+            "leader": "Cutter Gauthier",
+            "team": "ANA",
+            "value": 24,
+            "status": "OK",
+            "note": "rank 7",
+            "match": "name+team",
+            "model_name": "Cutter Gauthier"
+          },
+          {
+            "stat": "Goals",
+            "pos": 3,
+            "leader": "Kyle Connor",
+            "team": "WPG",
+            "value": 22,
+            "status": "OK",
+            "note": "rank 6",
+            "match": "name+team",
+            "model_name": "Kyle Connor"
+          },
+          {
+            "stat": "Goals",
+            "pos": 4,
+            "leader": "Kirill Kaprizov",
+            "team": "MIN",
+            "value": 20,
+            "status": "OK",
+            "note": "rank 4",
+            "match": "name+team",
+            "model_name": "Kirill Kaprizov"
+          },
+          {
+            "stat": "Goals",
+            "pos": 5,
+            "leader": "Artturi Lehkonen",
+            "team": "COL",
+            "value": 18,
+            "status": "OK",
+            "note": "rank 50",
+            "match": "name+team",
+            "model_name": "Artturi Lehkonen"
+          },
+          {
+            "stat": "Save %",
+            "pos": 1,
+            "leader": "Linus Ullmark",
+            "team": "OTT",
+            "value": 0.932,
+            "status": "RULE",
+            "note": "excluded by rule: min_team_game_share",
+            "match": "name+team",
+            "model_name": "Linus Ullmark"
+          },
+          {
+            "stat": "Save %",
+            "pos": 2,
+            "leader": "Joel Hofer",
+            "team": "STL",
+            "value": 0.917,
+            "status": "OK",
+            "note": "rank 52",
+            "match": "name+team",
+            "model_name": "Joel Hofer"
+          },
+          {
+            "stat": "Save %",
+            "pos": 3,
+            "leader": "Jesper Wallstedt",
+            "team": "MIN",
+            "value": 0.916,
+            "status": "OK",
+            "note": "rank 16",
+            "match": "name+team",
+            "model_name": "Jesper Wallstedt"
+          },
+          {
+            "stat": "Save %",
+            "pos": 4,
+            "leader": "Juuse Saros",
+            "team": "NSH",
+            "value": 0.913,
+            "status": "OK",
+            "note": "rank 46",
+            "match": "name+team",
+            "model_name": "Juuse Saros"
+          },
+          {
+            "stat": "Save %",
+            "pos": 5,
+            "leader": "Jacob Fowler",
+            "team": "MTL",
+            "value": 0.913,
+            "status": "OK",
+            "note": "rank 65",
+            "match": "name+team",
+            "model_name": "Jacob Fowler"
+          }
+        ],
+        "leader_games": [
+          [
+            "Connor McDavid",
+            30,
+            30
+          ],
+          [
+            "Leon Draisaitl",
+            30,
+            30
+          ],
+          [
+            "Kirill Kaprizov",
+            30,
+            30
+          ],
+          [
+            "Evan Bouchard",
+            30,
+            30
+          ],
+          [
+            "Kyle Connor",
+            30,
+            30
+          ],
+          [
+            "Leon Draisaitl",
+            30,
+            30
+          ],
+          [
+            "Cutter Gauthier",
+            28,
+            28
+          ],
+          [
+            "Kyle Connor",
+            30,
+            30
+          ],
+          [
+            "Kirill Kaprizov",
+            30,
+            30
+          ],
+          [
+            "Artturi Lehkonen",
+            27,
+            27
+          ],
+          [
+            "Linus Ullmark",
+            16,
+            16
+          ],
+          [
+            "Joel Hofer",
+            20,
+            20
+          ],
+          [
+            "Jesper Wallstedt",
+            25,
+            25
+          ],
+          [
+            "Juuse Saros",
+            20,
+            20
+          ],
+          [
+            "Jacob Fowler",
+            18,
+            18
+          ]
+        ],
+        "counts": {
+          "OK": 14,
+          "RULE": 1
+        }
+      }
+    }
+  ]
+}

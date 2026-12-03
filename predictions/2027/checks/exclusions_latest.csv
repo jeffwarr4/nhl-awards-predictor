@@ -1,0 +1,403 @@
+player_id,player_key,player_name,team,position,games,team_games,reason,rule,threshold,configured
+,,League Average,,,,,league_average_row,league-average summary row,,True
+,,League Average,,,,,league_average_row,league-average summary row,,True
+anthony_stolarz_tor,anthony_stolarz_tor,Anthony Stolarz,TOR,G,14.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+darcy_kuemper_lak,darcy_kuemper_lak,Darcy Kuemper,LAK,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+igor_shesterkin_nyr,igor_shesterkin_nyr,Igor Shesterkin,NYR,G,5.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+daniel_vladar_phi,daniel_vladar_phi,Daniel Vladař,PHI,G,15.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+devin_cooley_cgy,devin_cooley_cgy,Devin Cooley,CGY,G,13.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+joey_daccord_sea,joey_daccord_sea,Joey Daccord,SEA,G,15.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+joel_hofer_stl,joel_hofer_stl,Joel Hofer,STL,G,20.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jonas_johansson_ott,jonas_johansson_ott,Jonas Johansson,OTT,G,4.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+devon_levi_edm,devon_levi_edm,Devon Levi,EDM,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jeremy_swayman_bos,jeremy_swayman_bos,Jeremy Swayman,BOS,G,20.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+logan_thompson_wsh,logan_thompson_wsh,Logan Thompson,WSH,G,18.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+karel_vejmelka_uta,karel_vejmelka_uta,Karel Vejmelka,UTA,G,20.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+joseph_woll_phi,joseph_woll_phi,Joseph Woll,PHI,G,15.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jake_allen_njd,jake_allen_njd,Jake Allen,NJD,G,12.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+justus_annunen_nsh,justus_annunen_nsh,Justus Annunen,NSH,G,8.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+yaroslav_askarov_sjs,yaroslav_askarov_sjs,Yaroslav Askarov,SJS,G,19.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jordan_binnington_stl,jordan_binnington_stl,Jordan Binnington,STL,G,8.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+cooper_black_fla,cooper_black_fla,Cooper Black,FLA,G,1.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+mackenzie_blackwood_col,mackenzie_blackwood_col,Mackenzie Blackwood,COL,G,20.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+sergei_bobrovsky_tor,sergei_bobrovsky_tor,Sergei Bobrovsky,TOR,G,15.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+laurent_brossoit_ana,laurent_brossoit_ana,Laurent Brossoit,ANA,G,8.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+brandon_bussi_car,brandon_bussi_car,Brandon Bussi,CAR,G,11.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+drew_commesso_chi,drew_commesso_chi,Drew Commesso,CHI,G,2.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+sebastian_cossa_uta,sebastian_cossa_uta,Sebastian Cossa,UTA,G,12.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+nico_daws_wpg,nico_daws_wpg,Nico Daws,WPG,G,11.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+casey_desmith_dal,casey_desmith_dal,Casey DeSmith,DAL,G,7.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+michael_dipietro_bos,michael_dipietro_bos,Michael DiPietro,BOS,G,8.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jakub_dobes_mtl,jakub_dobes_mtl,Jakub Dobes,MTL,G,11.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+lukas_dostal_ana,lukas_dostal_ana,Lukáš Dostál,ANA,G,15.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+colten_ellis_buf,colten_ellis_buf,Colten Ellis,BUF,G,9.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+samuel_ersson_ott,samuel_ersson_ott,Samuel Ersson,OTT,G,12.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+anton_forsberg_lak,anton_forsberg_lak,Anton Forsberg,LAK,G,10.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jacob_fowler_mtl,jacob_fowler_mtl,Jacob Fowler,MTL,G,18.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+dylan_garand_nyr,dylan_garand_nyr,Dylan Garand,NYR,G,17.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+john_gibson_det,john_gibson_det,John Gibson,DET,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jet_greaves_cbj,jet_greaves_cbj,Jet Greaves,CBJ,G,12.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+philipp_grubauer_sea,philipp_grubauer_sea,Philipp Grubauer,SEA,G,15.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+filip_gustavsson_min,filip_gustavsson_min,Filip Gustavsson,MIN,G,2.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+carter_hart_veg,carter_hart_veg,Carter Hart,VEG,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+connor_hellebuyck_njd,connor_hellebuyck_njd,Connor Hellebuyck,NJD,G,13.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+dennis_hildeby_tbl,dennis_hildeby_tbl,Dennis Hildeby,TBL,G,7.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+adin_hill_veg,adin_hill_veg,Adin Hill,VEG,G,14.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+ville_husso_ana,ville_husso_ana,Ville Husso,ANA,G,9.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+tristan_jarry_edm,tristan_jarry_edm,Tristan Jarry,EDM,G,12.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+spencer_knight_chi,spencer_knight_chi,Spencer Knight,CHI,G,22.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+pyotr_kochetkov_car,pyotr_kochetkov_car,Pyotr Kochetkov,CAR,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+joonas_korpisalo_nyr,joonas_korpisalo_nyr,Joonas Korpisalo,NYR,G,6.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+kevin_lankinen_van,kevin_lankinen_van,Kevin Lankinen,VAN,G,11.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+charlie_lindgren_wsh,charlie_lindgren_wsh,Charlie Lindgren,WSH,G,8.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+ukko_pekka_luukkonen_buf,ukko_pekka_luukkonen_buf,Ukko-Pekka Luukkonen,BUF,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+alex_lyon_buf,alex_lyon_buf,Alex Lyon,BUF,G,5.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jacob_markstrom_fla,jacob_markstrom_fla,Jacob Markström,FLA,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+spencer_martin_nyr,spencer_martin_nyr,Spencer Martin,NYR,G,1.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+leevi_merilainen_van,leevi_merilainen_van,Leevi Merilainen,VAN,G,21.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+sergei_murashov_pit,sergei_murashov_pit,Sergei Murashov,PIT,G,11.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+matt_murray_nsh,matt_murray_nsh,Matt Murray,NSH,G,1.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+alex_nedeljkovic_sjs,alex_nedeljkovic_sjs,Alex Nedeljkovic,SJS,G,11.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jake_oettinger_dal,jake_oettinger_dal,Jake Oettinger,DAL,G,21.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+calvin_pickard_min,calvin_pickard_min,Calvin Pickard,MIN,G,3.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+michal_postava_det,michal_postava_det,Michal Postava,DET,G,2.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+james_reimer_nyr,james_reimer_nyr,James Reimer,NYR,G,1.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+juuse_saros_nsh,juuse_saros_nsh,Juuse Saros,NSH,G,20.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+akira_schmid_fla,akira_schmid_fla,Akira Schmid,FLA,G,12.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+arsenii_sergeev_cgy,arsenii_sergeev_cgy,Arsenii Sergeev,CGY,G,1.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+arturs_silovs_pit,arturs_silovs_pit,Arturs Silovs,PIT,G,17.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+stuart_skinner_wpg,stuart_skinner_wpg,Stuart Skinner,WPG,G,21.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+arvid_soderblom_chi,arvid_soderblom_chi,Arvid Söderblom,CHI,G,5.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+ilya_sorokin_nyi,ilya_sorokin_nyi,Ilya Sorokin,NYI,G,19.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+clay_stevenson_wsh,clay_stevenson_wsh,Clay Stevenson,WSH,G,6.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+cam_talbot_cbj,cam_talbot_cbj,Cam Talbot,CBJ,G,15.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+daniil_tarasov_det,daniil_tarasov_det,Daniil Tarasov,DET,G,12.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+nikita_tolopilo_van,nikita_tolopilo_van,Nikita Tolopilo,VAN,G,2.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+matt_tomkins_edm,matt_tomkins_edm,Matt Tomkins,EDM,G,2.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+linus_ullmark_ott,linus_ullmark_ott,Linus Ullmark,OTT,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+semyon_varlamov_nyi,semyon_varlamov_nyi,Semyon Varlamov,NYI,G,9.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+andrei_vasilevskiy_tbl,andrei_vasilevskiy_tbl,Andrei Vasilevskiy,TBL,G,20.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+jesper_wallstedt_min,jesper_wallstedt_min,Jesper Wallstedt,MIN,G,25.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+scott_wedgewood_col,scott_wedgewood_col,Scott Wedgewood,COL,G,8.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+dustin_wolf_cgy,dustin_wolf_cgy,Dustin Wolf,CGY,G,16.0,,goalie_on_skater_page,goalie rows come from the goalies page,,True
+connor_bedard_chi,connor_bedard_chi,Connor Bedard,CHI,C,15.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kirill_marchenko_tor,kirill_marchenko_tor,Kirill Marchenko,TOR,RW,17.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+victor_olofsson_veg,victor_olofsson_veg,Victor Olofsson,VEG,RW,16.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+seth_jarvis_car,seth_jarvis_car,Seth Jarvis,CAR,C,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ryan_nugent_hopkins_edm,ryan_nugent_hopkins_edm,Ryan Nugent-Hopkins,EDM,C,16.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+josh_morrissey_wpg,josh_morrissey_wpg,Josh Morrissey,WPG,D,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+logan_mailloux_stl,logan_mailloux_stl,Logan Mailloux,STL,D,11.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jared_mccann_sea,jared_mccann_sea,Jared McCann,SEA,C,11.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+philip_tomasino_ott,philip_tomasino_ott,Philip Tomasino,OTT,C,14.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dylan_larkin_mtl,dylan_larkin_mtl,Dylan Larkin,MTL,C,15.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+filip_chytil_van,filip_chytil_van,Filip Chytil,VAN,C,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+stian_solberg_ana,stian_solberg_ana,Stian Solberg,ANA,D,7.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+frank_vatrano_ana,frank_vatrano_ana,Frank Vatrano,ANA,LW,15.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+mathew_barzal_nyi,mathew_barzal_nyi,Mathew Barzal,NYI,C,9.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+aj_greer_ana,aj_greer_ana,A.J. Greer,ANA,LW,13.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+zach_hyman_edm,zach_hyman_edm,Zach Hyman,EDM,LW,14.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cole_knuble_phi,cole_knuble_phi,Cole Knuble,PHI,C,16.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+andrew_mangiapane_chi,andrew_mangiapane_chi,Andrew Mangiapane,CHI,LW,15.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ian_moore_ana,ian_moore_ana,Ian Moore,ANA,D,9.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+alexander_nikishin_car,alexander_nikishin_car,Alexander Nikishin,CAR,D,8.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+rasmus_ristolainen_phi,rasmus_ristolainen_phi,Rasmus Ristolainen,PHI,D,14.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+william_wallinder_det,william_wallinder_det,William Wallinder,DET,D,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+arshdeep_bains_van,arshdeep_bains_van,Arshdeep Bains,VAN,F,17.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+frederic_brunet_bos,frederic_brunet_bos,Frederic Brunet,BOS,D,14.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brock_faber_min,brock_faber_min,Brock Faber,MIN,D,9.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kevin_fiala_lak,kevin_fiala_lak,Kevin Fiala,LAK,LW,9.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+adam_gaudette_sjs,adam_gaudette_sjs,Adam Gaudette,SJS,C,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+lenni_hameenaho_njd,lenni_hameenaho_njd,Lenni Hameenaho,NJD,RW,4.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ben_hutton_nyi,ben_hutton_nyi,Ben Hutton,NYI,D,12.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brad_marchand_fla,brad_marchand_fla,Brad Marchand,FLA,LW,6.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+john_marino_uta,john_marino_uta,John Marino,UTA,D,9.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+mike_matheson_mtl,mike_matheson_mtl,Mike Matheson,MTL,D,9.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+stefan_noesen_njd,stefan_noesen_njd,Stefan Noesen,NJD,RW,13.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+logan_oconnor_col,logan_oconnor_col,Logan O'Connor,COL,RW,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+bryan_rust_pit,bryan_rust_pit,Bryan Rust,PIT,RW,9.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+maxim_tsyplakov_cgy,maxim_tsyplakov_cgy,Maxim Tsyplakov,CGY,F,16.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nolan_allan_sjs,nolan_allan_sjs,Nolan Allan,SJS,D,16.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+owen_beck_mtl,owen_beck_mtl,Owen Beck,MTL,C,14.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+igor_chernyshov_sjs,igor_chernyshov_sjs,Igor Chernyshov,SJS,LW,11.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+maxwell_crozier_tbl,maxwell_crozier_tbl,Maxwell Crozier,TBL,D,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nicolas_deslauriers_car,nicolas_deslauriers_car,Nicolas Deslauriers,CAR,LW,14.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+warren_foegele_ott,warren_foegele_ott,Warren Foegele,OTT,LW,13.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nick_foligno_min,nick_foligno_min,Nick Foligno,MIN,LW,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+konsta_helenius_buf,konsta_helenius_buf,Konsta Helenius,BUF,F,12.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+tyson_kozak_buf,tyson_kozak_buf,Tyson Kozak,BUF,C,15.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+josh_manson_col,josh_manson_col,Josh Manson,COL,D,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+rutger_mcgroarty_pit,rutger_mcgroarty_pit,Rutger McGroarty,PIT,RW,12.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ivan_miroshnichenko_wsh,ivan_miroshnichenko_wsh,Ivan Miroshnichenko,WSH,LW,8.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sam_oreilly_tbl,sam_oreilly_tbl,Sam O'Reilly,TBL,F,10.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ryan_poehling_ana,ryan_poehling_ana,Ryan Poehling,ANA,C,7.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+calum_ritchie_nyi,calum_ritchie_nyi,Calum Ritchie,NYI,C,12.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nate_schmidt_uta,nate_schmidt_uta,Nate Schmidt,UTA,D,17.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jordan_staal_car,jordan_staal_car,Jordan Staal,CAR,C,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+juuso_valimaki_car,juuso_valimaki_car,Juuso Välimäki,CAR,D,10.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+filip_hallander_edm,filip_hallander_edm,Filip Hallander,EDM,C,17.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+aleksander_barkov_fla,aleksander_barkov_fla,Aleksander Barkov,FLA,C,6.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+michael_carcone_uta,michael_carcone_uta,Michael Carcone,UTA,F,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cody_ceci_lak,cody_ceci_lak,Cody Ceci,LAK,D,14.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+mitchell_chaffee_nyi,mitchell_chaffee_nyi,Mitchell Chaffee,NYI,F,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+vincent_desharnais_wsh,vincent_desharnais_wsh,Vincent Desharnais,WSH,D,10.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+haydn_fleury_wpg,haydn_fleury_wpg,Haydn Fleury,WPG,D,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+joel_hanley_cgy,joel_hanley_cgy,Joel Hanley,CGY,D,14.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+isaac_howard_edm,isaac_howard_edm,Isaac Howard,EDM,LW,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+albert_johansson_det,albert_johansson_det,Albert Johansson,DET,D,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+zachary_jones_uta,zachary_jones_uta,Zachary Jones,UTA,D,11.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dakota_joshua_tor,dakota_joshua_tor,Dakota Joshua,TOR,C,12.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+marco_kasper_det,marco_kasper_det,Marco Kasper,DET,C,10.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sean_kuraly_bos,sean_kuraly_bos,Sean Kuraly,BOS,C,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+raphael_lavoie_veg,raphael_lavoie_veg,Raphael Lavoie,VEG,C,15.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+eric_pohlkamp_sjs,eric_pohlkamp_sjs,Eric Pohlkamp,SJS,D,11.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ivan_provorov_cbj,ivan_provorov_cbj,Ivan Provorov,CBJ,D,14.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jacob_quillan_van,jacob_quillan_van,Jacob Quillan,VAN,F,9.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+scott_sabourin_tbl,scott_sabourin_tbl,Scott Sabourin,TBL,F,11.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+david_spacek_min,david_spacek_min,David Spacek,MIN,D,17.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+troy_terry_ana,troy_terry_ana,Troy Terry,ANA,C,11.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+alex_turcotte_lak,alex_turcotte_lak,Alex Turcotte,LAK,C,11.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+florian_xhekaj_mtl,florian_xhekaj_mtl,Florian Xhekaj,MTL,LW,15.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brayden_yager_wpg,brayden_yager_wpg,Brayden Yager,WPG,C,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+carter_yakemchuk_ott,carter_yakemchuk_ott,Carter Yakemchuk,OTT,D,15.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+emil_andrae_cbj,emil_andrae_cbj,Emil Andrae,CBJ,D,5.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kevin_bahl_cgy,kevin_bahl_cgy,Kevin Bahl,CGY,D,16.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+simon_benoit_phi,simon_benoit_phi,Simon Benoit,PHI,D,17.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+michael_bunting_phi,michael_bunting_phi,Michael Bunting,PHI,LW,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+luca_cagnoni_sjs,luca_cagnoni_sjs,Luca Cagnoni,SJS,D,12.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sam_carrick_buf,sam_carrick_buf,Sam Carrick,BUF,C,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+connor_clifton_bos,connor_clifton_bos,Connor Clifton,BOS,D,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nate_danielson_det,nate_danielson_det,Nate Danielson,DET,C,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ivan_demidov_mtl,ivan_demidov_mtl,Ivan Demidov,MTL,RW,4.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brenden_dillon_njd,brenden_dillon_njd,Brenden Dillon,NJD,D,16.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+william_eklund_ott,william_eklund_ott,William Eklund,OTT,LW,4.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+marcus_foligno_min,marcus_foligno_min,Marcus Foligno,MIN,LW,16.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+glenn_gawdin_nyr,glenn_gawdin_nyr,Glenn Gawdin,NYR,C,7.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dennis_gilbert_buf,dennis_gilbert_buf,Dennis Gilbert,BUF,D,5.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+yanni_gourde_tbl,yanni_gourde_tbl,Yanni Gourde,TBL,C,10.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+tyson_hinds_ana,tyson_hinds_ana,Tyson Hinds,ANA,D,17.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+hayden_hodgson_ott,hayden_hodgson_ott,Hayden Hodgson,OTT,RW,11.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+justin_holl_wsh,justin_holl_wsh,Justin Holl,WSH,D,5.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dominic_james_tbl,dominic_james_tbl,Dominic James,TBL,C,7.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nick_jensen_ana,nick_jensen_ana,Nick Jensen,ANA,D,3.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+david_jiricek_phi,david_jiricek_phi,David Jiříček,PHI,D,11.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+johnathan_kovacevic_njd,johnathan_kovacevic_njd,Johnathan Kovacevic,NJD,D,13.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+andrei_kuzmenko_pit,andrei_kuzmenko_pit,Andrei Kuzmenko,PIT,F,13.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nick_lardis_chi,nick_lardis_chi,Nick Lardis,CHI,LW,6.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+theo_lindstein_stl,theo_lindstein_stl,Theo Lindstein,STL,D,6.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+scott_morrow_nyr,scott_morrow_nyr,Scott Morrow,NYR,D,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+bradly_nadeau_car,bradly_nadeau_car,Bradly Nadeau,CAR,LW,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brennan_othmann_cgy,brennan_othmann_cgy,Brennan Othmann,CGY,LW,9.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+vitali_pinchuk_nsh,vitali_pinchuk_nsh,Vitali Pinchuk,NSH,F,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+taylor_raddysh_nyr,taylor_raddysh_nyr,Taylor Raddysh,NYR,RW,10.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+mike_reilly_col,mike_reilly_col,Mike Reilly,COL,D,12.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+elias_salomonsson_wpg,elias_salomonsson_wpg,Elias Salomonsson,WPG,D,13.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+otto_stenberg_stl,otto_stenberg_stl,Otto Stenberg,STL,C,6.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+william_stromgren_cgy,william_stromgren_cgy,William Stromgren,CGY,LW,6.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nico_sturm_min,nico_sturm_min,Nico Sturm,MIN,C,16.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+chris_tanev_tor,chris_tanev_tor,Chris Tanev,TOR,D,16.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+conor_timmins_buf,conor_timmins_buf,Conor Timmins,BUF,D,12.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jack_williams_cbj,jack_williams_cbj,Jack Williams,CBJ,F,11.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jack_ahcan_nsh,jack_ahcan_nsh,Jack Ahcan,NSH,D,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+oskar_back_dal,oskar_back_dal,Oskar Back,DAL,C,9.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+uvis_balinskis_fla,uvis_balinskis_fla,Uvis Balinskis,FLA,D,13.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+adam_beckman_col,adam_beckman_col,Adam Beckman,COL,LW,5.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brett_berard_mtl,brett_berard_mtl,Brett Berard,MTL,LW,3.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+gregor_biber_uta,gregor_biber_uta,Gregor Biber,UTA,D,4.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+colin_blackwell_dal,colin_blackwell_dal,Colin Blackwell,DAL,C,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nick_blankenburg_tor,nick_blankenburg_tor,Nick Blankenburg,TOR,D,6.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+yegor_borikov_uta,yegor_borikov_uta,Yegor Borikov,UTA,RW,3.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+tyler_boucher_ott,tyler_boucher_ott,Tyler Boucher,OTT,RW,2.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+justin_brazeau_pit,justin_brazeau_pit,Justin Brazeau,PIT,F,10.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+gavin_brindley_col,gavin_brindley_col,Gavin Brindley,COL,C,7.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+guillaume_brisebois_van,guillaume_brisebois_van,Guillaume Brisebois,VAN,D,6.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jonny_brodzinski_wsh,jonny_brodzinski_wsh,Jonny Brodzinski,WSH,C,2.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+andre_burakovsky_ott,andre_burakovsky_ott,André Burakovsky,OTT,LW,11.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+bowen_byram_chi,bowen_byram_chi,Bowen Byram,CHI,D,6.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kenny_connors_lak,kenny_connors_lak,Kenny Connors,LAK,C,3.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+justin_dowling_nyr,justin_dowling_nyr,Justin Dowling,NYR,C,4.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sheldon_dries_det,sheldon_dries_det,Sheldon Dries,DET,C,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dillon_dube_stl,dillon_dube_stl,Dillon Dubé,STL,C,3.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+michael_eyssimont_bos,michael_eyssimont_bos,Michael Eyssimont,BOS,C,4.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cale_fleury_sea,cale_fleury_sea,Cale Fleury,SEA,D,7.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ville_heinola_veg,ville_heinola_veg,Ville Heinola,VEG,D,2.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+samuel_helenius_lak,samuel_helenius_lak,Samuel Helenius,LAK,C,13.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+alexander_holtz_veg,alexander_holtz_veg,Alexander Holtz,VEG,RW,2.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ross_johnston_stl,ross_johnston_stl,Ross Johnston,STL,LW,15.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+vladislav_kolyachonok_njd,vladislav_kolyachonok_njd,Vladislav Kolyachonok,NJD,D,2.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kevin_korchinski_chi,kevin_korchinski_chi,Kevin Korchinski,CHI,D,8.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+zachary_lheureux_col,zachary_lheureux_col,Zachary L'Heureux,COL,LW,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brad_lambert_wpg,brad_lambert_wpg,Brad Lambert,WPG,C,11.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+vinni_lettieri_tor,vinni_lettieri_tor,Vinni Lettieri,TOR,C,9.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+rieger_lorenz_min,rieger_lorenz_min,Rieger Lorenz,MIN,LW,6.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jacob_melanson_sea,jacob_melanson_sea,Jacob Melanson,SEA,RW,8.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+lucas_mercuri_tbl,lucas_mercuri_tbl,Lucas Mercuri,TBL,C,2.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dakota_mermis_tor,dakota_mermis_tor,Dakota Mermis,TOR,D,10.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+travis_mitchell_ana,travis_mitchell_ana,Travis Mitchell,ANA,D,14.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nico_myatovic_ana,nico_myatovic_ana,Nico Myatovic,ANA,LW,8.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+vladislav_namestnikov_wpg,vladislav_namestnikov_wpg,Vladislav Namestnikov,WPG,C,6.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+liam_obrien_uta,liam_obrien_uta,Liam O'Brien,UTA,C,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ville_ottavainen_sea,ville_ottavainen_sea,Ville Ottavainen,SEA,D,11.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+david_perron_dal,david_perron_dal,David Perron,DAL,LW,13.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+mikael_pyyhtia_cbj,mikael_pyyhtia_cbj,Mikael Pyyhtia,CBJ,LW,4.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+aatu_raty_tor,aatu_raty_tor,Aatu Räty,TOR,C,7.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+david_reinbacher_mtl,david_reinbacher_mtl,David Reinbacher,MTL,D,5.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cole_reinhardt_van,cole_reinhardt_van,Cole Reinhardt,VAN,LW,7.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+marshall_rifai_tor,marshall_rifai_tor,Marshall Rifai,TOR,D,2.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+josh_samanski_edm,josh_samanski_edm,Josh Samanski,EDM,F,6.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+axel_sandin_pellikka_det,axel_sandin_pellikka_det,Axel Sandin Pellikka,DET,D,7.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+elmer_soderblom_pit,elmer_soderblom_pit,Elmer Söderblom,PIT,RW,6.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+carson_soucy_cbj,carson_soucy_cbj,Carson Soucy,CBJ,D,7.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dominic_toninato_chi,dominic_toninato_chi,Dominic Toninato,CHI,C,4.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+trevor_van_riemsdyk_pit,trevor_van_riemsdyk_pit,Trevor van Riemsdyk,PIT,D,13.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jake_walman_edm,jake_walman_edm,Jake Walman,EDM,D,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+taylor_ward_lak,taylor_ward_lak,Taylor Ward,LAK,F,4.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+parker_wotherspoon_veg,parker_wotherspoon_veg,Parker Wotherspoon,VEG,D,16.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jared_wright_lak,jared_wright_lak,Jared Wright,LAK,RW,4.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+connor_zary_cgy,connor_zary_cgy,Connor Zary,CGY,C,2.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nicholas_abruzzese_tbl,nicholas_abruzzese_tbl,Nicholas Abruzzese,TBL,C,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+mason_appleton_det,mason_appleton_det,Mason Appleton,DET,C,8.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jonathan_aspirot_bos,jonathan_aspirot_bos,Jonathan Aspirot,BOS,D,8.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cole_beaudoin_nyr,cole_beaudoin_nyr,Cole Beaudoin,NYR,C,4.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jacob_bernard_docker_det,jacob_bernard_docker_det,Jacob Bernard-Docker,DET,D,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sammy_blais_ott,sammy_blais_ott,Sammy Blais,OTT,LW,9.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dillon_boucher_chi,dillon_boucher_chi,Dillon Boucher,CHI,F,8.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+xavier_bourgault_ott,xavier_bourgault_ott,Xavier Bourgault,OTT,C,2.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+skyler_brindamour_car,skyler_brindamour_car,Skyler Brind'Amour,CAR,C,2.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+alex_bump_phi,alex_bump_phi,Alex Bump,PHI,LW,8.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kyle_burroughs_dal,kyle_burroughs_dal,Kyle Burroughs,DAL,D,9.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+filip_bystedt_sjs,filip_bystedt_sjs,Filip Bystedt,SJS,C,5.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+atley_calvert_pit,atley_calvert_pit,Atley Calvert,PIT,F,4.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kyle_capobianco_dal,kyle_capobianco_dal,Kyle Capobianco,DAL,D,5.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+martin_chromiak_lak,martin_chromiak_lak,Martin Chromiak,LAK,RW,2.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cameron_crotty_van,cameron_crotty_van,Cameron Crotty,VAN,D,8.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+justin_danforth_buf,justin_danforth_buf,Justin Danforth,BUF,RW,8.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+zach_dean_stl,zach_dean_stl,Zach Dean,STL,C,3.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nick_desimone_uta,nick_desimone_uta,Nick DeSimone,UTA,D,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jack_devine_fla,jack_devine_fla,Jack Devine,FLA,RW,1.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jorian_donovan_ott,jorian_donovan_ott,Jorian Donovan,OTT,D,1.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+curtis_douglas_sea,curtis_douglas_sea,Curtis Douglas,SEA,C,5.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+artem_duda_uta,artem_duda_uta,Artem Duda,UTA,D,8.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+riley_duran_bos,riley_duran_bos,Riley Duran,BOS,C,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jagger_firkus_sea,jagger_firkus_sea,Jagger Firkus,SEA,RW,1.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ethen_frank_wsh,ethen_frank_wsh,Ethen Frank,WSH,F,2.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+alex_gagne_col,alex_gagne_col,Alex Gagne,COL,D,2.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jacob_gaucher_phi,jacob_gaucher_phi,Jacob Gaucher,PHI,F,4.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+luke_glendening_chi,luke_glendening_chi,Luke Glendening,CHI,C,8.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+helge_grans_phi,helge_grans_phi,Helge Grans,PHI,D,1.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+benoit_olivier_groulx_tor,benoit_olivier_groulx_tor,Benoit-Olivier Groulx,TOR,C,7.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+carl_grundstrom_phi,carl_grundstrom_phi,Carl Grundström,PHI,RW,5.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+matt_grzelcyk_buf,matt_grzelcyk_buf,Matt Grzelcyk,BUF,D,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jansen_harkins_tbl,jansen_harkins_tbl,Jansen Harkins,TBL,C,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+avery_hayes_pit,avery_hayes_pit,Avery Hayes,PIT,F,6.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+danton_heinen_cbj,danton_heinen_cbj,Danton Heinen,CBJ,C,10.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+samuel_honzek_cgy,samuel_honzek_cgy,Samuel Honzek,CGY,LW,4.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dylan_hryckowian_dal,dylan_hryckowian_dal,Dylan Hryckowian,DAL,F,2.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ben_jones_cgy,ben_jones_cgy,Ben Jones,CGY,F,3.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+max_jones_edm,max_jones_edm,Max Jones,EDM,LW,13.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nikita_klepov_ana,nikita_klepov_ana,Nikita Klepov,ANA,RW,4.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kirill_kudryavtsev_van,kirill_kudryavtsev_van,Kirill Kudryavtsev,VAN,D,1.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sam_lafferty_fla,sam_lafferty_fla,Sam Lafferty,FLA,C,5.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brett_leason_sjs,brett_leason_sjs,Brett Leason,SJS,RW,2.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+charles_alexis_legault_car,charles_alexis_legault_car,Charles-Alexis Legault,CAR,D,2.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+john_leonard_det,john_leonard_det,John Leonard,DET,LW,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ryan_lindgren_sea,ryan_lindgren_sea,Ryan Lindgren,SEA,D,12.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+steven_lorentz_cbj,steven_lorentz_cbj,Steven Lorentz,CBJ,C,7.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cameron_lund_sjs,cameron_lund_sjs,Cameron Lund,SJS,C,1.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+isac_lundestrom_cbj,isac_lundestrom_cbj,Isac Lundeström,CBJ,C,6.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ilya_lyubushkin_nsh,ilya_lyubushkin_nsh,Ilya Lyubushkin,NSH,D,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kyle_maclean_nyi,kyle_maclean_nyi,Kyle MacLean,NYI,F,8.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+taylor_makar_col,taylor_makar_col,Taylor Makar,COL,LW,5.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+victor_mancini_van,victor_mancini_van,Victor Mancini,VAN,D,8.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+emil_martinsen_lilleberg_tbl,emil_martinsen_lilleberg_tbl,Emil Martinsen Lilleberg,TBL,D,12.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+scott_mayfield_nyi,scott_mayfield_nyi,Scott Mayfield,NYI,D,6.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ben_mccartney_uta,ben_mccartney_uta,Ben McCartney,UTA,F,3.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+hunter_mcdonald_phi,hunter_mcdonald_phi,Hunter Mcdonald,PHI,D,5.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dylan_mcilrath_wsh,dylan_mcilrath_wsh,Dylan McIlrath,WSH,D,4.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cole_mcward_tor,cole_mcward_tor,Cole McWard,TOR,D,2.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sam_morton_cgy,sam_morton_cgy,Sam Morton,CGY,F,1.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ty_mueller_van,ty_mueller_van,Ty Mueller,VAN,C,6.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nino_niederreiter_wpg,nino_niederreiter_wpg,Nino Niederreiter,WPG,RW,12.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jani_nyman_sea,jani_nyman_sea,Jani Nyman,SEA,RW,5.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dylan_peterson_stl,dylan_peterson_stl,Dylan Peterson,STL,C,3.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+tyler_pitlick_min,tyler_pitlick_min,Tyler Pitlick,MIN,C,12.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+matt_rempe_nyr,matt_rempe_nyr,Matt Rempe,NYR,C,10.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+matthew_robertson_nyr,matthew_robertson_nyr,Matthew Robertson,NYR,D,5.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+alexander_romanov_nyi,alexander_romanov_nyi,Alexander Romanov,NYI,D,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jonas_r_ndbjerg_veg,jonas_r_ndbjerg_veg,Jonas Røndbjerg,VEG,RW,2.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cole_schwindt_fla,cole_schwindt_fla,Cole Schwindt,FLA,RW,15.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+matthew_seminoff_dal,matthew_seminoff_dal,Matthew Seminoff,DAL,RW,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+conor_sheary_buf,conor_sheary_buf,Conor Sheary,BUF,LW,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+anton_silayev_njd,anton_silayev_njd,Anton Silayev,NJD,D,4.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+landon_slaggert_chi,landon_slaggert_chi,Landon Slaggert,CHI,LW,2.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ilya_solovyov_pit,ilya_solovyov_pit,Ilya Solovyov,PIT,D,3.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+hoyt_stanley_ott,hoyt_stanley_ott,Hoyt Stanley,OTT,D,4.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jack_studnicka_phi,jack_studnicka_phi,Jack Studnicka,PHI,C,3.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+trey_taylor_dal,trey_taylor_dal,Trey Taylor,DAL,D,9.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+henry_thrun_wpg,henry_thrun_wpg,Henry Thrun,WPG,D,9.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+william_trudeau_nsh,william_trudeau_nsh,William Trudeau,NSH,D,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ryan_tverberg_tor,ryan_tverberg_tor,Ryan Tverberg,TOR,C,7.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ryan_ufko_nsh,ryan_ufko_nsh,Ryan Ufko,NSH,D,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+felix_unger_sorum_car,felix_unger_sorum_car,Felix Unger Sorum,CAR,RW,3.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+joe_veleno_nyr,joe_veleno_nyr,Joe Veleno,NYR,C,4.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nathan_walker_stl,nathan_walker_stl,Nathan Walker,STL,C,2.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+garrett_wilson_phi,garrett_wilson_phi,Garrett Wilson,PHI,LW,2.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+chase_wouters_van,chase_wouters_van,Chase Wouters,VAN,F,2.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+danil_zhilkin_wpg,danil_zhilkin_wpg,Danil Zhilkin,WPG,C,4.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+john_gibson_det,john_gibson_det,John Gibson,DET,G,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+carter_hart_veg,carter_hart_veg,Carter Hart,VEG,G,16.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+pyotr_kochetkov_car,pyotr_kochetkov_car,Pyotr Kochetkov,CAR,G,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+devon_levi_edm,devon_levi_edm,Devon Levi,EDM,G,16.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ukko_pekka_luukkonen_buf,ukko_pekka_luukkonen_buf,Ukko-Pekka Luukkonen,BUF,G,16.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jacob_markstrom_fla,jacob_markstrom_fla,Jacob Markström,FLA,G,16.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+linus_ullmark_ott,linus_ullmark_ott,Linus Ullmark,OTT,G,16.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dustin_wolf_cgy,dustin_wolf_cgy,Dustin Wolf,CGY,G,16.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sergei_bobrovsky_tor,sergei_bobrovsky_tor,Sergei Bobrovsky,TOR,G,15.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+lukas_dostal_ana,lukas_dostal_ana,Lukáš Dostál,ANA,G,15.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+daniel_vladar_phi,daniel_vladar_phi,Daniel Vladař,PHI,G,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+joseph_woll_phi,joseph_woll_phi,Joseph Woll,PHI,G,15.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+adin_hill_veg,adin_hill_veg,Adin Hill,VEG,G,14.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+anthony_stolarz_tor,anthony_stolarz_tor,Anthony Stolarz,TOR,G,14.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+devin_cooley_cgy,devin_cooley_cgy,Devin Cooley,CGY,G,13.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+connor_hellebuyck_njd,connor_hellebuyck_njd,Connor Hellebuyck,NJD,G,13.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jake_allen_njd,jake_allen_njd,Jake Allen,NJD,G,12.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sebastian_cossa_uta,sebastian_cossa_uta,Sebastian Cossa,UTA,G,12.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+samuel_ersson_ott,samuel_ersson_ott,Samuel Ersson,OTT,G,12.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jet_greaves_cbj,jet_greaves_cbj,Jet Greaves,CBJ,G,12.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+tristan_jarry_edm,tristan_jarry_edm,Tristan Jarry,EDM,G,12.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+akira_schmid_fla,akira_schmid_fla,Akira Schmid,FLA,G,12.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+daniil_tarasov_det,daniil_tarasov_det,Daniil Tarasov,DET,G,12.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+brandon_bussi_car,brandon_bussi_car,Brandon Bussi,CAR,G,11.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jakub_dobes_mtl,jakub_dobes_mtl,Jakub Dobes,MTL,G,11.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+kevin_lankinen_van,kevin_lankinen_van,Kevin Lankinen,VAN,G,11.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+sergei_murashov_pit,sergei_murashov_pit,Sergei Murashov,PIT,G,11.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+alex_nedeljkovic_sjs,alex_nedeljkovic_sjs,Alex Nedeljkovic,SJS,G,11.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nico_daws_wpg,nico_daws_wpg,Nico Daws,WPG,G,11.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+anton_forsberg_lak,anton_forsberg_lak,Anton Forsberg,LAK,G,10.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+colten_ellis_buf,colten_ellis_buf,Colten Ellis,BUF,G,9.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+ville_husso_ana,ville_husso_ana,Ville Husso,ANA,G,9.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+semyon_varlamov_nyi,semyon_varlamov_nyi,Semyon Varlamov,NYI,G,9.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+justus_annunen_nsh,justus_annunen_nsh,Justus Annunen,NSH,G,8.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jordan_binnington_stl,jordan_binnington_stl,Jordan Binnington,STL,G,8.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+laurent_brossoit_ana,laurent_brossoit_ana,Laurent Brossoit,ANA,G,8.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+michael_dipietro_bos,michael_dipietro_bos,Michael DiPietro,BOS,G,8.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+charlie_lindgren_wsh,charlie_lindgren_wsh,Charlie Lindgren,WSH,G,8.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+scott_wedgewood_col,scott_wedgewood_col,Scott Wedgewood,COL,G,8.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+casey_desmith_dal,casey_desmith_dal,Casey DeSmith,DAL,G,7.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+dennis_hildeby_tbl,dennis_hildeby_tbl,Dennis Hildeby,TBL,G,7.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+joonas_korpisalo_nyr,joonas_korpisalo_nyr,Joonas Korpisalo,NYR,G,6.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+clay_stevenson_wsh,clay_stevenson_wsh,Clay Stevenson,WSH,G,6.0,25,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+alex_lyon_buf,alex_lyon_buf,Alex Lyon,BUF,G,5.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+igor_shesterkin_nyr,igor_shesterkin_nyr,Igor Shesterkin,NYR,G,5.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+arvid_soderblom_chi,arvid_soderblom_chi,Arvid Söderblom,CHI,G,5.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+jonas_johansson_ott,jonas_johansson_ott,Jonas Johansson,OTT,G,4.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+calvin_pickard_min,calvin_pickard_min,Calvin Pickard,MIN,G,3.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+drew_commesso_chi,drew_commesso_chi,Drew Commesso,CHI,G,2.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+filip_gustavsson_min,filip_gustavsson_min,Filip Gustavsson,MIN,G,2.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+michal_postava_det,michal_postava_det,Michal Postava,DET,G,2.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+nikita_tolopilo_van,nikita_tolopilo_van,Nikita Tolopilo,VAN,G,2.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+matt_tomkins_edm,matt_tomkins_edm,Matt Tomkins,EDM,G,2.0,30,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+cooper_black_fla,cooper_black_fla,Cooper Black,FLA,G,1.0,28,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+spencer_martin_nyr,spencer_martin_nyr,Spencer Martin,NYR,G,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+matt_murray_nsh,matt_murray_nsh,Matt Murray,NSH,G,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+james_reimer_nyr,james_reimer_nyr,James Reimer,NYR,G,1.0,27,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True
+arsenii_sergeev_cgy,arsenii_sergeev_cgy,Arsenii Sergeev,CGY,G,1.0,29,min_team_game_share,MIN_TEAM_GAME_SHARE,0.6,True

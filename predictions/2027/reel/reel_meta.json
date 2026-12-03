@@ -1,66 +1,66 @@
 {
   "sport": "nhl",
   "season": 2027,
-  "through_week": 9,
-  "stats_through": "2026-11-25",
-  "story_type": "top5_climber",
-  "hook": "Up 10 spots",
-  "reason": "Jack Eichel climbed 10 spots into the top 5",
+  "through_week": 10,
+  "stats_through": "2026-12-02",
+  "story_type": "new_no1",
+  "hook": "New No. 1",
+  "reason": "Evan Bouchard took over No. 1 (was No. 4 last week)",
   "player": {
-    "player_name": "Jack Eichel",
-    "team": "VEG",
-    "position": "C",
-    "player_key": "jack_eichel_veg"
+    "player_name": "Evan Bouchard",
+    "team": "EDM",
+    "position": "D",
+    "player_key": "evan_bouchard_edm"
   },
-  "prev_rank": 15,
-  "cur_rank": 5,
-  "season_ranks": "Week 5: No. 6, Week 6: No. 4, Week 7: No. 6, Week 8: No. 15",
-  "compare_week": 8,
+  "prev_rank": 4,
+  "cur_rank": 1,
+  "season_ranks": "Week 5: No. 3, Week 6: No. 2, Week 7: No. 3, Week 8: No. 2, Week 9: No. 4",
+  "compare_week": 9,
   "stat_chips": [
     {
-      "label": "VEG record",
-      "value": "13-6-4 → 15-6-5"
+      "label": "EDM record",
+      "value": "17-6-4 → 19-7-4"
     },
     {
-      "label": "Goals / game",
-      "value": "0.39 → 0.42"
+      "label": "Assists / game",
+      "value": "1.07 → 1.10"
     },
     {
       "label": "Points / game",
-      "value": "1.22 → 1.27"
+      "value": "1.52 → 1.53"
     }
   ],
-  "question": "Can Jack Eichel crack the top 3?",
+  "question": "Can Bouchard hold off McDavid at No. 1?",
   "script_frame": {
-    "window": "the last week (Week 8 to Week 9), his last three games",
-    "start_rank": 15,
+    "window": "the last week (Week 9 to Week 10), his last three games",
+    "start_rank": 4,
     "driver": "unclear",
-    "opener": "What happened?",
+    "opener": "So what changed?",
     "crossed": [
-      "Leo Carlsson",
-      "Jason Robertson",
-      "Matthew Schaefer"
+      "Kirill Kaprizov",
+      "Sebastian Aho",
+      "Connor McDavid"
     ],
-    "milestone": "top 3",
-    "milestone_player": "Kirill Kaprizov"
+    "milestone": "hold No. 1",
+    "milestone_player": "Connor McDavid"
   },
   "first_draft_problems": [],
   "rewritten": false,
   "captions": [],
-  "instagram_caption": "Can Jack Eichel crack the top 3? He jumped from No. 15 to No. 5 on our Hart Trophy board in one week. Full board at stingercollectibles.com.",
+  "instagram_caption": "Can Evan Bouchard hold off Connor McDavid at No. 1? Bouchard climbed from No. 4 to No. 1 on our Hart Trophy board in one week. Full board at stingercollectibles.com.",
   "hashtags": [
     "#StingerNHL",
-    "#JackEichel",
     "#HartTrophy",
-    "#VegasBorn",
+    "#EvanBouchard",
+    "#LetsGoOilers",
     "#NHL"
   ],
   "script_model": "claude-opus-5-5",
-  "script_words": 43,
+  "script_words": 49,
   "warnings": [],
   "video": "reel_latest.mp4",
   "duration_s": 21,
   "release_tag": "reel-latest",
-  "release_asset": "nhl_reel_2027_wk09.mp4",
-  "updated_utc": "2026-11-26 15:19"
+  "release_asset": "nhl_reel_2027_wk10.mp4",
+  "updated_utc": "2026-12-03 15:19"
 }
