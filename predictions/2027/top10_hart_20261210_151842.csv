@@ -1,0 +1,11 @@
+player_key,rank,rank_delta,movement,player_name,team,position,model_score,games,team_games,goals,assists,points,ppg,pp_goals,shots,plus_minus,atoi,goalie_wins,save_pct,gaa,team_record,team_win_pct,team_points,season,week,stats_through,updated_utc,chips,why_blurb
+sebastian_aho_car,1,7,↑7,Sebastian Aho,CAR,F,0.904573,30,30,16,25,41,1.37,7,82,16,19:45,,,,23-4-3,0.852,49,2027,11,2026-12-09,2026-12-10 15:18,,
+kirill_kaprizov_min,2,2,↑2,Kirill Kaprizov,MIN,LW,0.837644,33,33,20,31,51,1.55,8,87,27,21:35,,,,21-6-6,0.778,48,2027,11,2026-12-09,2026-12-10 15:18,,
+connor_mcdavid_edm,3,-1,↓1,Connor McDavid,EDM,C,0.822095,33,33,19,51,70,2.12,2,89,33,23:47,,,,22-7-4,0.759,48,2027,11,2026-12-09,2026-12-10 15:18,,
+jack_hughes_njd,4,-1,↓1,Jack Hughes,NJD,C,0.756629,32,32,15,31,46,1.44,2,119,21,20:37,,,,24-8-0,0.75,48,2027,11,2026-12-09,2026-12-10 15:18,,
+matthew_tkachuk_fla,5,0,–,Matthew Tkachuk,FLA,LW,0.70116,31,31,8,32,40,1.29,2,72,3,18:13,,,,18-10-3,0.643,39,2027,11,2026-12-09,2026-12-10 15:18,,
+cutter_gauthier_ana,6,1,↑1,Cutter Gauthier,ANA,LW,0.684384,31,32,25,12,37,1.19,13,128,-6,18:46,,,,14-16-2,0.467,30,2027,11,2026-12-09,2026-12-10 15:18,,
+evan_bouchard_edm,7,-6,↓6,Evan Bouchard,EDM,D,0.643868,33,33,13,36,49,1.48,3,80,30,25:32,,,,22-7-4,0.759,48,2027,11,2026-12-09,2026-12-10 15:18,,
+macklin_celebrini_sjs,8,11,↑11,Macklin Celebrini,SJS,F,0.617694,33,35,15,30,45,1.36,5,126,-5,22:21,,,,14-18-3,0.438,31,2027,11,2026-12-09,2026-12-10 15:18,,
+jack_eichel_veg,9,1,↑1,Jack Eichel,VEG,C,0.612014,32,32,13,28,41,1.28,3,93,-2,20:55,,,,19-7-6,0.731,44,2027,11,2026-12-09,2026-12-10 15:18,,
+kyle_connor_wpg,10,-4,↓4,Kyle Connor,WPG,LW,0.608195,33,33,23,17,40,1.21,8,131,7,21:52,,,,15-13-5,0.536,35,2027,11,2026-12-09,2026-12-10 15:18,,

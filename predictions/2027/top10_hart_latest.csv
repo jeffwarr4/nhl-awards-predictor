@@ -1,11 +1,11 @@
 player_key,rank,rank_delta,movement,player_name,team,position,model_score,games,team_games,goals,assists,points,ppg,pp_goals,shots,plus_minus,atoi,goalie_wins,save_pct,gaa,team_record,team_win_pct,team_points,season,week,stats_through,updated_utc,chips,why_blurb
-evan_bouchard_edm,1,3.0,↑3,Evan Bouchard,EDM,D,0.904604,30,30,13,33,46,1.53,3.0,75.0,26.0,25:46,,,,19-7-4,0.731,42,2027,10,2026-12-02,2026-12-03 15:18,Point machine | Shot volume | Winning team,"46 points in 30 games (1.53 per game), 75 shots, and a +26 rating on a .731 win-percentage team."
-connor_mcdavid_edm,2,-1.0,↓1,Connor McDavid,EDM,C,0.855193,30,30,17,47,64,2.13,2.0,78.0,26.0,23:51,,,,19-7-4,0.731,42,2027,10,2026-12-02,2026-12-03 15:18,Point machine | Playmaker | Winning team,"64 points in 30 games (2.13 PTS/GP), 47 assists, and a +26 rating on a 19-7-4 team."
-jack_hughes_njd,3,5.0,↑5,Jack Hughes,NJD,C,0.850673,28,28,12,24,36,1.29,1.0,106.0,15.0,20:45,,,,20-8-0,0.714,40,2027,10,2026-12-02,2026-12-03 15:18,Point machine | Shot volume | Winning team,"36 points in 28 games (1.29 PTS/GP) on a 20-8-0 team, with 106 shots and a +15 rating."
-kirill_kaprizov_min,4,-1.0,↓1,Kirill Kaprizov,MIN,LW,0.817549,30,30,20,30,50,1.67,8.0,86.0,28.0,21:34,,,,19-5-6,0.792,44,2027,10,2026-12-02,2026-12-03 15:18,,
-matthew_tkachuk_fla,5,4.0,↑4,Matthew Tkachuk,FLA,LW,0.697031,28,28,7,29,36,1.29,2.0,65.0,4.0,18:18,,,,16-9-3,0.64,35,2027,10,2026-12-02,2026-12-03 15:18,,
-kyle_connor_wpg,6,0.0,–,Kyle Connor,WPG,LW,0.687464,30,30,22,16,38,1.27,8.0,123.0,7.0,21:46,,,,14-11-5,0.56,33,2027,10,2026-12-02,2026-12-03 15:18,,
-cutter_gauthier_ana,7,3.0,↑3,Cutter Gauthier,ANA,LW,0.651644,28,29,24,9,33,1.18,13.0,117.0,-3.0,18:56,,,,12-15-2,0.444,26,2027,10,2026-12-02,2026-12-03 15:18,,
-sebastian_aho_car,8,-6.0,↓6,Sebastian Aho,CAR,F,0.618019,27,27,15,21,36,1.33,7.0,74.0,14.0,19:40,,,,21-3-3,0.875,45,2027,10,2026-12-02,2026-12-03 15:18,,
-leon_draisaitl_edm,9,9.0,↑9,Leon Draisaitl,EDM,C,0.605439,30,30,26,25,51,1.7,11.0,109.0,21.0,22:22,,,,19-7-4,0.731,42,2027,10,2026-12-02,2026-12-03 15:18,,
-jack_eichel_veg,10,-5.0,↓5,Jack Eichel,VEG,C,0.605266,29,29,12,25,37,1.28,3.0,83.0,-4.0,20:52,,,,16-7-6,0.696,38,2027,10,2026-12-02,2026-12-03 15:18,,
+sebastian_aho_car,1,7.0,↑7,Sebastian Aho,CAR,F,0.904573,30,30,16,25,41,1.37,7.0,82.0,16.0,19:45,,,,23-4-3,0.852,49,2027,11,2026-12-09,2026-12-10 15:18,Point machine | Power-play threat | Winning team,"41 points in 30 games (1.37/GP), 7 power-play goals, and a +16 rating on a 23-4-3 team."
+kirill_kaprizov_min,2,2.0,↑2,Kirill Kaprizov,MIN,LW,0.837644,33,33,20,31,51,1.55,8.0,87.0,27.0,21:35,,,,21-6-6,0.778,48,2027,11,2026-12-09,2026-12-10 15:18,Point machine | Power-play threat | Winning team,"51 points in 33 games (1.55 per game), 8 power-play goals, and a +27 rating for a .778 team."
+connor_mcdavid_edm,3,-1.0,↓1,Connor McDavid,EDM,C,0.822095,33,33,19,51,70,2.12,2.0,89.0,33.0,23:47,,,,22-7-4,0.759,48,2027,11,2026-12-09,2026-12-10 15:18,Point machine | Playmaker vision | Winning team,70 points in 33 games (2.12 per game) with a +33 rating on a 22-7-4 team.
+jack_hughes_njd,4,-1.0,↓1,Jack Hughes,NJD,C,0.756629,32,32,15,31,46,1.44,2.0,119.0,21.0,20:37,,,,24-8-0,0.75,48,2027,11,2026-12-09,2026-12-10 15:18,,
+matthew_tkachuk_fla,5,0.0,–,Matthew Tkachuk,FLA,LW,0.70116,31,31,8,32,40,1.29,2.0,72.0,3.0,18:13,,,,18-10-3,0.643,39,2027,11,2026-12-09,2026-12-10 15:18,,
+cutter_gauthier_ana,6,1.0,↑1,Cutter Gauthier,ANA,LW,0.684384,31,32,25,12,37,1.19,13.0,128.0,-6.0,18:46,,,,14-16-2,0.467,30,2027,11,2026-12-09,2026-12-10 15:18,,
+evan_bouchard_edm,7,-6.0,↓6,Evan Bouchard,EDM,D,0.643868,33,33,13,36,49,1.48,3.0,80.0,30.0,25:32,,,,22-7-4,0.759,48,2027,11,2026-12-09,2026-12-10 15:18,,
+macklin_celebrini_sjs,8,11.0,↑11,Macklin Celebrini,SJS,F,0.617694,33,35,15,30,45,1.36,5.0,126.0,-5.0,22:21,,,,14-18-3,0.438,31,2027,11,2026-12-09,2026-12-10 15:18,,
+jack_eichel_veg,9,1.0,↑1,Jack Eichel,VEG,C,0.612014,32,32,13,28,41,1.28,3.0,93.0,-2.0,20:55,,,,19-7-6,0.731,44,2027,11,2026-12-09,2026-12-10 15:18,,
+kyle_connor_wpg,10,-4.0,↓4,Kyle Connor,WPG,LW,0.608195,33,33,23,17,40,1.21,8.0,131.0,7.0,21:52,,,,15-13-5,0.536,35,2027,11,2026-12-09,2026-12-10 15:18,,
