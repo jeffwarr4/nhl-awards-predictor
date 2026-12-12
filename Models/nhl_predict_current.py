@@ -16,7 +16,8 @@ Pipeline
    the first week; the old GP >= 20 gate emptied the board until late November).
 4. Counting features projected to an 82-game pace before scoring — the models
    were trained on full seasons. Displayed stats stay the actual season-to-date values.
-5. hart_common.hart_scores → Hart_FinalScore → Hart_Rank.
+5. hart_common.hart_scores → this week's score, averaged with last week's (SCORE_THIS_WEEK_WEIGHT,
+   predictions/{season}/scores/) → Hart_FinalScore → Hart_Rank.
 
 6. publish/board.py → predictions/{season}/ weekly board, movement, headshot
    candidates, chips/Whys, board + bubble graphics, carousel caption.
@@ -49,10 +50,10 @@ from hart_common import (
 )
 from config import (
     CHECKS_DIRNAME, DATA_PROCESSED, EXCLUDE_PLAYERS, MIN_TEAM_GAME_SHARE, MODEL_REG_PATH, MODEL_TOP5_PATH,
-    PREDICTIONS, SEASON_END_YEAR,
+    PREDICTIONS, SCORE_THIS_WEEK_WEIGHT, SCORES_DIRNAME, SEASON_END_YEAR,
 )
 from checks.exclusions import ExclusionLog
-from publish.board import BOARD_COLS, headshot_key, publish_board, publish_checked
+from publish.board import BOARD_COLS, headshot_key, publish_board, publish_checked, season_week
 
 DATA_PROCESSED.mkdir(parents=True, exist_ok=True)
 DATA_PROCESSED_DIR = DATA_PROCESSED
@@ -419,8 +420,48 @@ def export_flat_block(
 # ============================================================================
 
 
+# ============================================================================
+# WEEK-TO-WEEK SMOOTHING (scores/)
+# ============================================================================
+# scores_hart_latest.csv: this run's raw scores (player_key, raw_score, week). It becomes
+# scores_hart_prev.csv only when the week advances (like .prev_board_hart.csv), so a same-week rerun
+# averages with the same last week. The workflow commits both with predictions/.
+
+def roll_scores(sdir: Path, week: int) -> None:
+    latest, prev = sdir / "scores_hart_latest.csv", sdir / "scores_hart_prev.csv"
+    if latest.exists():
+        old = pd.read_csv(latest)
+        if len(old) and int(old["week"].iloc[0]) < week:
+            old.to_csv(prev, index=False)
+
+
+def load_prev_scores(sdir: Path, week: int) -> dict[str, float]:
+    """Last week's raw scores by player_key; {} if there is no earlier week's file."""
+    path = sdir / "scores_hart_prev.csv"
+    if not path.exists():
+        return {}
+    p = pd.read_csv(path)
+    if p.empty or int(p["week"].iloc[0]) >= week:
+        return {}
+    return dict(zip(p["player_key"], p["raw_score"].astype(float)))
+
+
+def smooth(raw: pd.Series, keys: pd.Series, prev: dict[str, float],
+           weight: float = SCORE_THIS_WEEK_WEIGHT) -> pd.Series:
+    """weight × this week's score + (1 − weight) × last week's; a player missing last week (new to the
+    pool, or traded: the key has his team) keeps this week's."""
+    last = keys.map(prev).astype(float).fillna(raw)
+    return weight * raw + (1 - weight) * last
+
+
+def save_scores(sdir: Path, scored: pd.DataFrame, week: int) -> None:
+    sdir.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({"player_key": scored["player_key"], "raw_score": scored["Hart_FinalScore_Raw"].round(6),
+                  "week": week}).to_csv(sdir / "scores_hart_latest.csv", index=False)
+
+
 def predict_current_hart_v2(season_year: int, top_k_softmax: int = 25, log: ExclusionLog | None = None,
-                            info: dict | None = None):
+                            info: dict | None = None, prev_scores: dict[str, float] | None = None):
     """
     v2 Hart prediction pipeline using:
       - Regression on vote_share (hart_vote_reg_v2.pkl)
@@ -452,7 +493,16 @@ def predict_current_hart_v2(season_year: int, top_k_softmax: int = 25, log: Excl
     df_current["Hart_Top5_Prob"] = top5_prob
     df_current["Hart_Win_Prob"] = scores["win_prob"]
     df_current["Hart_VoteShare_Scaled"] = scores["vote_share_scaled"]
-    df_current["Hart_FinalScore"] = scores["final"]
+    df_current["Hart_FinalScore_Raw"] = scores["final"]
+    if prev_scores:
+        df_current["Hart_FinalScore"] = smooth(df_current["Hart_FinalScore_Raw"], df_current["player_key"],
+                                               prev_scores)
+        matched = df_current["player_key"].isin(list(prev_scores)).sum()
+        print(f"[INFO] Score = {SCORE_THIS_WEEK_WEIGHT:.0%} this week + {1 - SCORE_THIS_WEEK_WEIGHT:.0%} last week "
+              f"({matched} of {len(df_current)} players matched last week)")
+    else:
+        df_current["Hart_FinalScore"] = df_current["Hart_FinalScore_Raw"]
+        print("[WARN] No earlier week's scores (scores/scores_hart_prev.csv): ranking on this week's score alone")
 
     # Rank by composite score (then vote_share + points as soft tie-breakers)
     df_current = df_current.sort_values(
@@ -508,7 +558,12 @@ def run(outdir: Path | None = None, publish: bool = True, checks: bool = True) -
     print(f"[INFO] Running Hart v2 prediction for season ending {SEASON_END_YEAR}")
     first_game, through = get_season_calendar(SEASON_END_YEAR)
     log, info = ExclusionLog(), {}
-    scored = predict_current_hart_v2(SEASON_END_YEAR, log=log, info=info)
+    week = season_week(first_game, through)
+    sdir = out / SCORES_DIRNAME
+    roll_scores(sdir, week)
+    scored = predict_current_hart_v2(SEASON_END_YEAR, log=log, info=info,
+                                     prev_scores=load_prev_scores(sdir, week))
+    save_scores(sdir, scored, week)
 
     board = publish_board(scored, SEASON_END_YEAR, first_game, through, outdir=outdir, publish=False)
     write_check_inputs(out, scored, log, info, SEASON_END_YEAR, int(board["week"].iloc[0]), through,

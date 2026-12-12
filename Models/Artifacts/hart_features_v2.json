@@ -41,16 +41,27 @@
   "evaluation": "leave-one-season-out over trained_seasons",
   "backtest_summary": {
     "seasons": 19,
-    "winner_rank1_pct": 0.368,
-    "winner_top3_pct": 0.632,
-    "winner_rank_mean": 3.32,
-    "top5_in_top5_mean": 2.84,
-    "top5_in_top10_mean": 3.84
+    "winner_rank1_pct": 0.579,
+    "winner_top3_pct": 0.789,
+    "winner_rank_mean": 2.58,
+    "top5_in_top5_mean": 3.05,
+    "top5_in_top10_mean": 4.0
   },
   "targets": {
     "regression": "vote_share",
     "classification": "is_top5"
   },
+  "monotonic_increasing": [
+    "G",
+    "A",
+    "PTS",
+    "G_per_GP",
+    "A_per_GP",
+    "PTS_per_GP",
+    "PPG",
+    "PPG_per_GP",
+    "team_pts_pct"
+  ],
   "models": {
     "regression_model_path": "Models/Artifacts/hart_vote_reg_v2.pkl",
     "top5_classifier_path": "Models/Artifacts/hart_top5_clf_v2.pkl"
