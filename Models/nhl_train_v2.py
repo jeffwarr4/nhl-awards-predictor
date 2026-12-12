@@ -2,7 +2,8 @@
 nhl_train_v2.py
 
 Trains the two Hart models on Data/Raw/nhl_historical_training.csv:
-  - GradientBoostingRegressor on vote_share  → Models/Artifacts/hart_vote_reg_v2.pkl
+  - HistGradientBoostingRegressor on vote_share, monotonic in MONOTONIC_INCREASING
+                                              → Models/Artifacts/hart_vote_reg_v2.pkl
   - LogisticRegression on is_top5             → Models/Artifacts/hart_top5_clf_v2.pkl
 
 Evaluation is leave-one-season-out: for each season, fit on every other season,
@@ -22,7 +23,7 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
@@ -30,7 +31,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from hart_common import engineer_features, feature_frame, hart_scores
 from config import (
-    ARTIFACTS_DIR, BACKTEST_CSV, CATEGORICAL_FEATURES, FEATURES_PATH, MIN_GP_TRAIN,
+    ARTIFACTS_DIR, BACKTEST_CSV, CATEGORICAL_FEATURES, FEATURES_PATH, MIN_GP_TRAIN, MONOTONIC_INCREASING,
     MODEL_REG_PATH, MODEL_TOP5_PATH, NUMERIC_FEATURES, ROOT_DIR, TRAIN_END, TRAIN_START, TRAINING_CSV,
 )
 
@@ -66,17 +67,22 @@ def load_training() -> pd.DataFrame:
 # MODELS
 # ---------------------------------------------
 def make_models() -> tuple[Pipeline, Pipeline]:
-    def preprocessor():
+    def preprocessor(dense: bool = False):
         return ColumnTransformer([
             ("num", Pipeline([("imputer", SimpleImputer(strategy="median")),
                               ("scaler", StandardScaler())]), NUMERIC_FEATURES),
             ("cat", Pipeline([("imputer", SimpleImputer(strategy="most_frequent")),
-                              ("encoder", OneHotEncoder(handle_unknown="ignore"))]), CATEGORICAL_FEATURES),
+                              ("encoder", OneHotEncoder(handle_unknown="ignore", sparse_output=not dense))]),
+             CATEGORICAL_FEATURES),
         ], remainder="drop")
 
-    reg = Pipeline([("preprocessor", preprocessor()),
-                    ("regressor", GradientBoostingRegressor(random_state=42, n_estimators=300,
-                                                            learning_rate=0.05, max_depth=3))])
+    # Monotonic constraints are keyed by the preprocessor's output names ("num__PTS"), so it outputs a
+    # DataFrame. The scaler keeps order, so "rises with num__PTS" means "rises with PTS".
+    # early_stopping=False: with "auto" it would hold out a random 10% (mixing seasons) once rows pass 10,000.
+    reg = Pipeline([("preprocessor", preprocessor(dense=True).set_output(transform="pandas")),
+                    ("regressor", HistGradientBoostingRegressor(
+                        learning_rate=0.05, max_iter=300, max_depth=3, early_stopping=False, random_state=42,
+                        monotonic_cst={f"num__{f}": 1 for f in MONOTONIC_INCREASING}))])
     clf = Pipeline([("preprocessor", preprocessor()),
                     ("clf", LogisticRegression(max_iter=1000, class_weight="balanced"))])
     return reg, clf
@@ -161,6 +167,7 @@ def train_models(run_backtest: bool = True):
         "evaluation": "leave-one-season-out over trained_seasons",
         "backtest_summary": summary,
         "targets": {"regression": "vote_share", "classification": "is_top5"},
+        "monotonic_increasing": MONOTONIC_INCREASING,
         "models": {
             "regression_model_path": MODEL_REG_PATH.relative_to(ROOT_DIR).as_posix(),
             "top5_classifier_path": MODEL_TOP5_PATH.relative_to(ROOT_DIR).as_posix(),

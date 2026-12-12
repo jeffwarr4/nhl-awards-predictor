@@ -45,9 +45,24 @@ PACE_COLS = ["GP", "G", "A", "PTS", "PPG"]
 # ── Training ──────────────────────────────────────────────────────
 MIN_GP_TRAIN = 20        # full-season rows only
 
+# The vote-share model (HistGradientBoostingRegressor) may only rise with these features, never fall. Added Dec 2026:
+# the old GradientBoostingRegressor had McDavid's predicted share DROP as his points a game rose (0.221 at 1.7 → 0.195
+# at 1.9), so a few points could swing the board (Aho 8 → 1 in Week 11 of 2026–27). Leave-one-season-out backtest,
+# 19 seasons: winner No. 1 in 58% (was 37%), top 3 in 79% (63%), mean winner rank 2.58 (3.32), 3.05 of the top 5 in
+# the model's top 5 (2.84). Default HGB settings, not tuned (smaller leaves backtested worse).
+MONOTONIC_INCREASING = ["G", "A", "PTS", "G_per_GP", "A_per_GP", "PTS_per_GP", "PPG", "PPG_per_GP", "team_pts_pct"]
+
 # ── In-season scoring ─────────────────────────────────────────────
 SEASON_GAMES        = 82
 MIN_TEAM_GAME_SHARE = 0.60   # must have played ≥60% of his team's games
+
+# Week-to-week smoothing (Dec 2026): the board ranks by SCORE_THIS_WEEK_WEIGHT × this week's score + the rest × last
+# week's (by player_key; a player new to the pool, or traded, uses this week's alone). Replay of Weeks 5–11 of 2026–27:
+# mean top-10 move 3.8 → 2.7 spots, largest 21 → 12. Each run's raw scores are saved in predictions/{season}/scores/
+# (scores_hart_latest.csv); they become scores_hart_prev.csv only when the week advances, so a same-week rerun
+# averages with the same last week.
+SCORE_THIS_WEEK_WEIGHT = 0.5
+SCORES_DIRNAME = "scores"
 
 # ── Weekly board + publishing (publish/) ──────────────────────────
 PREDICTIONS      = ROOT_DIR / "predictions"

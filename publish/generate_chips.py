@@ -54,7 +54,7 @@ Rules:
 - At most {BUBBLE_WHY_MAX} characters, including spaces. Shorter is better. No ending period.
 - Stats only: use ONLY the numbers given in the user message. Never invent, infer, or assume a stat.
 - When the stats show it, say what is keeping the player out of the top 10 (e.g. team record, point total, games missed). You may use the comparison player (the lowest-ranked top-10 player in the same role: forward, defenseman or goalie), but only when it makes the point clearer; if the player's own numbers tell the story better (e.g. a strong record or a standout stat), use those instead.
-- Never use this player's own name, first or last; the graphic already shows it. Never mention a rank number (no "#10"). Refer to the comparison player by last name only.
+- Never use this player's own name, first or last; the graphic already shows it. Never mention a rank number (no "#10"). Refer to the comparison player by full name (e.g. "Kyle Connor", never just "Connor": it reads as Connor McDavid).
 - No hype adjectives.
 - Output ONLY valid JSON in exactly this shape, nothing else, no markdown fences, no preamble:
 {{"why": "Short line"}}"""

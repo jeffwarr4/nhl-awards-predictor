@@ -44,6 +44,8 @@ SYSTEM_PROMPT = """You are a sports social media manager for STINGER, an NHL awa
 Write the weekly update post for our Hart Trophy carousel: slide 1 is the top-10 board, slide 2 is "On the Bubble" (ranks 11-15, the players knocking on the door). Produce:
 1. A punchy caption body — 3 sentences max, under 320 characters total. The first 1-2 sentences cover the top of the board (slide 1). The last sentence names the top bubble player and why they're close to the top 10 (slide 2). Data-driven and slightly hype. Reference actual stats from the input. You may use the history note for context, but don't force it. No filler ("Let's dive in!", "Check this out!"). 1-2 emoji max. Do NOT include hashtags in the body. Write ranks as "No. 11", never "#11" (Instagram reads "#11" as a hashtag).
    Describe team records only with the numbers given: never call a record perfect or undefeated unless it has no losses, and don't claim standings (division or conference leads, playoff spots) the input doesn't state.
+   The first sentence starts with the board's No. 1 player and says he is No. 1 on our board. Only the No. 1 player "leads" (our board). Never say anyone else leads, tops or paces anything, except a stat leader the input states, worded exactly as it states it (e.g. "leads our board in points"). The input lists only these players' numbers, so never claim a league lead.
+   Use each player's full name the first time you mention him (e.g. "Kyle Connor", never just "Connor"); last name after that.
 2. 5 hashtags for Instagram, most important first (Instagram now limits posts to 5). Choose ONLY from the approved base tags below plus the player-name and team tags given in the user message. Do NOT invent tags that aren't in the approved list or given in the message.
 3. 5 hashtags for Facebook, most important first (favour generic NHL + award tags over player/team specifics).
 
@@ -71,8 +73,17 @@ def _build_prompt(board: pd.DataFrame, chip_df: pd.DataFrame, week: int) -> str:
             out += f"  | {whys[p['player_key']]}"
         return out
 
-    lines = [f"Hart Trophy board — week {week}", "", "Slide 1 — top 3 contenders:"]
+    no1 = board.iloc[0]
+    lines = [f"Hart Trophy board — week {week}", "",
+             f"No. 1 on our board (name him first): {no1['player_name']}", "",
+             "Slide 1 — top 3 contenders:"]
     lines += [line(p) for _, p in board.head(3).iterrows()]
+    skaters = board[pd.to_numeric(board["points"], errors="coerce").notna()]
+    if not skaters.empty:
+        top_pts = skaters.loc[pd.to_numeric(skaters["points"]).idxmax()]
+        if top_pts["player_key"] != no1["player_key"]:
+            lines += [f"Stat leader you may name: {top_pts['player_name']} leads our board in points "
+                      f"({int(top_pts['points'])}), but he is No. {int(top_pts['rank'])} on the board."]
     bubble = board[board["rank"].between(*BUBBLE_RANKS)]
     if not bubble.empty:
         lines += ["", f"Slide 2 — On the Bubble (ranks {BUBBLE_RANKS[0]}-{BUBBLE_RANKS[1]}):"]
@@ -85,29 +96,93 @@ def _build_prompt(board: pd.DataFrame, chip_df: pd.DataFrame, week: int) -> str:
     return "\n".join(lines)
 
 
+LEAD_WORDS = re.compile(r"\b(lead|leads|leading|leader|tops|paces|pacing)\b", re.IGNORECASE)
+
+
+def _mentions(caption: str, board: pd.DataFrame) -> list[tuple[int, str, bool]]:
+    """(position, player_name, full) for each board player named in the caption, by full or last
+    name. A last name inside another player's full name doesn't count ("Connor" in "Connor McDavid"
+    is not Kyle Connor)."""
+    names = list(board["player_name"].astype(str))
+    full_spans = [(m.start(), m.end(), n) for n in names for m in re.finditer(re.escape(n), caption)]
+    out = [(s, n, True) for s, _, n in full_spans]
+    for n in names:
+        for m in re.finditer(rf"\b{re.escape(n.split()[-1])}\b", caption):
+            if not any(s <= m.start() < e for s, e, _ in full_spans):
+                out.append((m.start(), n, False))
+    return sorted(out)
+
+
+def caption_problems(caption: str, board: pd.DataFrame) -> list[str]:
+    """Week 11 2026-27: "McDavid leads at 70 points" when Aho was No. 1 and McDavid No. 3.
+    Checks: No. 1 is the first board player named; a "leads" word (lead, tops, paces...) follows a
+    mention of No. 1 (the nearest player named before it), unless it is the "leads our board in
+    points" fact the prompt states; every board player named appears by full name at least once
+    ("Kyle Connor", not just "Connor")."""
+    board = board.sort_values("rank")
+    no1 = str(board.iloc[0]["player_name"])
+    mentions = _mentions(caption, board)
+    out = []
+    for n in dict.fromkeys(n for _, n, _ in mentions):
+        if not any(full for _, m, full in mentions if m == n):
+            out.append(f"Use {n}'s full name the first time you mention him.")
+    if not mentions or no1 not in {n for _, n, _ in mentions}:
+        out.append(f"Name the No. 1 player, {no1}, in the first sentence.")
+    elif mentions[0][1] != no1:
+        out.append(f"Start with the No. 1 player, {no1}, before naming anyone else.")
+    for m in LEAD_WORDS.finditer(caption):
+        before = [n for pos, n, _ in mentions if pos < m.start()]
+        if (before and before[-1] != no1 and
+                not caption[m.start():m.start() + 40].lower().startswith(f"{m.group(0).lower()} our board in points")):
+            out.append(f'"{caption[max(0, m.start() - 40):m.end() + 20].strip()}" says {before[-1]} '
+                       f"{m.group(0)}, but he isn't No. 1 ({no1} is). Only No. 1 leads; another player "
+                       "only as 'leads our board in points'.")
+    return out
+
+
 def generate_caption(client, board: pd.DataFrame, chip_df: pd.DataFrame,
                      season: int, week: int, retries: int = 2) -> Optional[dict]:
+    """One rewrite request if caption_problems finds anything; still wrong after it → warn and keep it."""
     prompt = _build_prompt(board, chip_df, week)
     system = SYSTEM_PROMPT.format(season_tag=f"{season - 1}{str(season)[-2:]}")
-    for attempt in range(retries + 1):
-        try:
-            resp = client.messages.create(
-                model=CLAUDE_MODEL,
-                max_tokens=3000,
-                output_config={"effort": EFFORT},
-                system=system,
-                messages=[{"role": "user", "content": prompt}],
-            )
-            text = next((b.text for b in resp.content if b.type == "text"), None)
-            if not text:
-                raise ValueError(f"No text in response (stop_reason={resp.stop_reason})")
-            text = re.sub(r"^```json|```$", "", text.strip(), flags=re.MULTILINE).strip()
-            return json.loads(text)
-        except Exception as e:
-            if attempt == retries:
-                print(f"  ! Caption generation failed: {e}")
-                return None
-            time.sleep(1.5)
+
+    def ask(messages):
+        for attempt in range(retries + 1):
+            try:
+                resp = client.messages.create(
+                    model=CLAUDE_MODEL,
+                    max_tokens=3000,
+                    output_config={"effort": EFFORT},
+                    system=system,
+                    messages=messages,
+                )
+                text = next((b.text for b in resp.content if b.type == "text"), None)
+                if not text:
+                    raise ValueError(f"No text in response (stop_reason={resp.stop_reason})")
+                text = re.sub(r"^```json|```$", "", text.strip(), flags=re.MULTILINE).strip()
+                return text, json.loads(text)
+            except Exception as e:
+                if attempt == retries:
+                    print(f"  ! Caption generation failed: {e}")
+                    return None, None
+                time.sleep(1.5)
+
+    messages = [{"role": "user", "content": prompt}]
+    text, data = ask(messages)
+    if data is None:
+        return None
+    problems = caption_problems(data["caption"], board)
+    if problems:
+        print("  Caption rewrite: " + " | ".join(problems))
+        messages += [{"role": "assistant", "content": text},
+                     {"role": "user", "content": "Fix these and return the same JSON:\n- " + "\n- ".join(problems)}]
+        _, fixed = ask(messages)
+        if fixed is not None:
+            data = fixed
+            problems = caption_problems(data["caption"], board)
+        if problems:
+            print("[WARN] Caption still has problems (review before posting): " + " | ".join(problems))
+    return data
 
 
 def generate_caption_file(board: pd.DataFrame, chip_df: pd.DataFrame, gfx_dir: Path,
