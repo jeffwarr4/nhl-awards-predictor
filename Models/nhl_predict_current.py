@@ -45,7 +45,7 @@ import pandas as pd
 import requests
 
 from hart_common import (
-    add_team_context, collapse_multi_team, engineer_features, feature_frame, fix_name_encoding,
+    add_leader_shares, add_team_context, collapse_multi_team, engineer_features, feature_frame, fix_name_encoding,
     hart_scores, parse_standings, project_to_pace, team_abbr,
 )
 from config import (
@@ -484,7 +484,8 @@ def predict_current_hart_v2(season_year: int, top_k_softmax: int = 25, log: Excl
     df_current["model_run_ts"] = datetime.now(timezone.utc).isoformat()
     df_current["model_run_label"] = datetime.now().strftime("As of %m/%d/%Y")
 
-    X = feature_frame(project_to_pace(df_current))
+    # Leader shares on the 82-game pace, among the eligible pool (training: among each season's rows).
+    X = feature_frame(add_leader_shares(project_to_pace(df_current)))
     vote_share_pred = reg_model.predict(X)
     top5_prob = clf_model.predict_proba(X)[:, 1]
     scores = hart_scores(vote_share_pred, top5_prob, top_k_softmax)

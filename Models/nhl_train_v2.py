@@ -29,10 +29,11 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from hart_common import engineer_features, feature_frame, hart_scores
+from hart_common import add_leader_shares, engineer_features, feature_frame, hart_scores
 from config import (
     ARTIFACTS_DIR, BACKTEST_CSV, CATEGORICAL_FEATURES, FEATURES_PATH, MIN_GP_TRAIN, MONOTONIC_INCREASING,
-    MODEL_REG_PATH, MODEL_TOP5_PATH, NUMERIC_FEATURES, ROOT_DIR, TRAIN_END, TRAIN_START, TRAINING_CSV,
+    MODEL_REG_PATH, MODEL_TOP5_PATH, NUMERIC_FEATURES, ROOT_DIR, SCORE_WEIGHTS, TOP5_CLASS_WEIGHT, TRAIN_END,
+    TRAIN_START, TRAINING_CSV,
 )
 
 ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -60,7 +61,9 @@ def load_training() -> pd.DataFrame:
 
     # Only seasons that actually have a vote
     voted = df.groupby("Season")["vote_share"].sum()
-    return df[df["Season"].isin(voted[voted > 0].index)].reset_index(drop=True)
+    df = df[df["Season"].isin(voted[voted > 0].index)]
+    # Leader shares among each season's training rows (live: among the eligible pool).
+    return add_leader_shares(df, by="Season").reset_index(drop=True)
 
 
 # ---------------------------------------------
@@ -84,7 +87,7 @@ def make_models() -> tuple[Pipeline, Pipeline]:
                         learning_rate=0.05, max_iter=300, max_depth=3, early_stopping=False, random_state=42,
                         monotonic_cst={f"num__{f}": 1 for f in MONOTONIC_INCREASING}))])
     clf = Pipeline([("preprocessor", preprocessor()),
-                    ("clf", LogisticRegression(max_iter=1000, class_weight="balanced"))])
+                    ("clf", LogisticRegression(max_iter=1000, class_weight=TOP5_CLASS_WEIGHT))])
     return reg, clf
 
 
@@ -168,6 +171,8 @@ def train_models(run_backtest: bool = True):
         "backtest_summary": summary,
         "targets": {"regression": "vote_share", "classification": "is_top5"},
         "monotonic_increasing": MONOTONIC_INCREASING,
+        "top5_class_weight": TOP5_CLASS_WEIGHT,
+        "score_weights": list(SCORE_WEIGHTS),
         "models": {
             "regression_model_path": MODEL_REG_PATH.relative_to(ROOT_DIR).as_posix(),
             "top5_classifier_path": MODEL_TOP5_PATH.relative_to(ROOT_DIR).as_posix(),

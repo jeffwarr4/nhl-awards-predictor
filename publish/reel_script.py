@@ -101,14 +101,16 @@ SPORT_FACTS = ("Team records are W-L-OTL (e.g. 17-3-3 is 17 wins, 3 regulation l
                "say it the way fans do (\"a .921 save percentage\"). A save percentage is fine; a win percentage is "
                "not (say the record), and no other percent of anything. Write ranks as \"No. 4\".")
 
-# What the model weighs, in words the script can say (Models/hart_common.hart_scores: half a vote-share model, 0.4 a
-# top-5 model, 0.1 a win softmax; both models are trained on past Hart voting with scoring rates (points, goals,
-# assists, power-play goals and shots per game), team points percentage, age and position; counting stats are
-# projected to an 82-game pace).
+# What the model weighs, in words the script can say (Models/hart_common.hart_scores: SCORE_WEIGHTS = 0.7 a vote-share
+# model, 0.2 a top-5 model, 0.1 a win softmax; both models are trained on past Hart voting with scoring rates (points,
+# goals, assists, power-play goals and shots per game), points and goals as a share of the leader's, team points
+# percentage, age and position; counting stats are projected to an 82-game pace; the board averages this week's score
+# with last week's).
 MODEL_NOTE = ("How our model ranks Hart Trophy candidates: it learned from past Hart voting. Mostly the player's "
-              "scoring pace (points, goals and assists per game, power-play goals, shots), weighed with his team's "
-              "points percentage. Counting stats are projected to a full 82-game season, so a missed game doesn't "
-              "sink a player. Goalies rarely rank high.")
+              "scoring pace (points, goals and assists per game, power-play goals, shots) and how close he is to the "
+              "scoring leaders, weighed with his team's points percentage. Counting stats are projected to a "
+              "full 82-game season, so a missed game doesn't sink a player. Each week's ranking averages this week "
+              "with last week, so one big game moves a player less. Goalies rarely rank high.")
 
 APPROVED_TAGS = ("#NHL #NHLTwitter #HockeyTwitter #Hockey #NHL{season_tag} #NHLSeason "
                  "#HartTrophy #HartWatch #NHLMVP #MVPRace #NHLAwards #NHLStats #StingerNHL #StingerSports")

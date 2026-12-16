@@ -36,8 +36,16 @@ NUMERIC_FEATURES = [
     "PPG", "PPG_per_GP",
     "team_pts_pct",
     "is_goalie",
+    "PTS_share", "G_share",
 ]
 CATEGORICAL_FEATURES = ["Pos"]
+
+# PTS_share / G_share: his points (goals) as a share of the leader's, among the players being scored (one season's
+# training rows, or this week's eligible pool on an 82-game pace), so the leader is 1.0. Added Dec 2026: tree models
+# can't reward a stat past the highest levels in the training data, so McDavid's 73 points in 34 games (a ~176-point
+# pace) counted the same as 55, and Draisaitl ranked above him on power-play goals and shots. A share is always
+# within 0–1, and every past season had a leader at 1.0, so leading the league by a lot keeps counting
+# (hart_common.add_leader_shares).
 
 # Counting features scaled to an 82-game pace before live scoring. Rates aren't.
 PACE_COLS = ["GP", "G", "A", "PTS", "PPG"]
@@ -50,7 +58,18 @@ MIN_GP_TRAIN = 20        # full-season rows only
 # at 1.9), so a few points could swing the board (Aho 8 → 1 in Week 11 of 2026–27). Leave-one-season-out backtest,
 # 19 seasons: winner No. 1 in 58% (was 37%), top 3 in 79% (63%), mean winner rank 2.58 (3.32), 3.05 of the top 5 in
 # the model's top 5 (2.84). Default HGB settings, not tuned (smaller leaves backtested worse).
-MONOTONIC_INCREASING = ["G", "A", "PTS", "G_per_GP", "A_per_GP", "PTS_per_GP", "PPG", "PPG_per_GP", "team_pts_pct"]
+MONOTONIC_INCREASING = ["G", "A", "PTS", "G_per_GP", "A_per_GP", "PTS_per_GP", "PPG", "PPG_per_GP", "team_pts_pct",
+                        "PTS_share", "G_share"]
+
+# The board's score: SCORE_WEIGHTS = (vote share, min-max scaled; top-5 probability; win softmax). Until Dec 2026 it
+# was (0.5, 0.4, 0.1) with a class_weight="balanced" top-5 classifier, which gave nearly everyone near the top (and
+# almost every starting goalie) a 0.95-1.0 top-5 probability: 40% of the score that told them apart by nothing. With
+# the share features that pushed 2-4 goalies into the weekly top 10. Unweighted classifier at 20%: LOSO backtest
+# with the share features, winner No. 1 58%, top 3 79%, 3.21 of the top 5 in the top 5 (was 3.05), skater winners
+# No. 1 in 11 of 17 (unchanged); the two goalie winners rank worse (Price 2015 No. 21, was No. 2, when the classifier
+# propped up every goalie; Hellebuyck 2025 No. 10, was 13). There are no goalie-quality features.
+TOP5_CLASS_WEIGHT = None
+SCORE_WEIGHTS = (0.7, 0.2, 0.1)
 
 # ── In-season scoring ─────────────────────────────────────────────
 SEASON_GAMES        = 82
