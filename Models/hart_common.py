@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # repo root, for config
-from config import CATEGORICAL_FEATURES, NUMERIC_FEATURES, PACE_COLS, SEASON_GAMES  # noqa: E402
+from config import CATEGORICAL_FEATURES, NUMERIC_FEATURES, PACE_COLS, SCORE_WEIGHTS, SEASON_GAMES  # noqa: E402
 
 
 # ============================================================================
@@ -193,16 +193,29 @@ def project_to_pace(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def add_leader_shares(df: pd.DataFrame, by: str | None = None) -> pd.DataFrame:
+    """PTS_share / G_share: each player's points (goals) over the most among the rows scored together: by
+    season in training (by="Season"), the whole eligible pool live, after project_to_pace (so a team with
+    fewer games played isn't penalized). The leader is 1.0."""
+    df = df.copy()
+    for c in ("PTS", "G"):
+        if by:
+            top = df.groupby(by)[c].transform("max").replace(0, np.nan)
+        else:
+            top = df[c].max() or np.nan
+        df[f"{c}_share"] = df[c] / top
+    return df
+
+
 def feature_frame(df: pd.DataFrame) -> pd.DataFrame:
     return df[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
 
 
 def hart_scores(vote_share_pred: np.ndarray, top5_prob: np.ndarray, top_k_softmax: int = 25) -> dict:
     """The composite used to rank the board (training backtest and live scoring):
-    0.50 × min-max-scaled vote share + 0.40 × top-5 probability + 0.10 × win
-    probability, where win probability is a softmax over the top_k_softmax vote
-    shares (0 for everyone else). The blend beat either model alone in the
-    2008–2026 leave-one-season-out backtest on mean winner rank."""
+    SCORE_WEIGHTS (config: 0.7, 0.2, 0.1) × (min-max-scaled vote share, top-5
+    probability, win probability), where win probability is a softmax over the
+    top_k_softmax vote shares (0 for everyone else)."""
     vs = np.asarray(vote_share_pred, dtype=float)
     win = np.zeros_like(vs)
     top = np.argsort(-vs)[:top_k_softmax]
@@ -211,4 +224,5 @@ def hart_scores(vote_share_pred: np.ndarray, top5_prob: np.ndarray, top_k_softma
     span = np.nanmax(vs) - np.nanmin(vs)
     scaled = (vs - np.nanmin(vs)) / span if span > 0 else np.zeros_like(vs)
     return {"vote_share_scaled": scaled, "win_prob": win,
-            "final": 0.50 * scaled + 0.40 * np.asarray(top5_prob, dtype=float) + 0.10 * win}
+            "final": SCORE_WEIGHTS[0] * scaled + SCORE_WEIGHTS[1] * np.asarray(top5_prob, dtype=float)
+                     + SCORE_WEIGHTS[2] * win}

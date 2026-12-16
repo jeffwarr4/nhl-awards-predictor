@@ -12,7 +12,9 @@
     "PPG",
     "PPG_per_GP",
     "team_pts_pct",
-    "is_goalie"
+    "is_goalie",
+    "PTS_share",
+    "G_share"
   ],
   "categorical_features": [
     "Pos"
@@ -43,8 +45,8 @@
     "seasons": 19,
     "winner_rank1_pct": 0.579,
     "winner_top3_pct": 0.789,
-    "winner_rank_mean": 2.58,
-    "top5_in_top5_mean": 3.05,
+    "winner_rank_mean": 3.42,
+    "top5_in_top5_mean": 3.21,
     "top5_in_top10_mean": 4.0
   },
   "targets": {
@@ -60,7 +62,15 @@
     "PTS_per_GP",
     "PPG",
     "PPG_per_GP",
-    "team_pts_pct"
+    "team_pts_pct",
+    "PTS_share",
+    "G_share"
+  ],
+  "top5_class_weight": null,
+  "score_weights": [
+    0.7,
+    0.2,
+    0.1
   ],
   "models": {
     "regression_model_path": "Models/Artifacts/hart_vote_reg_v2.pkl",
