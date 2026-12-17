@@ -1,0 +1,31 @@
+player_key,rank,rank_delta,movement,player_name,team,position,model_score,games,team_games,goals,assists,points,ppg,pp_goals,shots,plus_minus,atoi,goalie_wins,save_pct,gaa,team_record,team_win_pct,team_points,season,week,stats_through,updated_utc,chips,why_blurb
+connor_mcdavid_edm,1,2.0,↑2,Connor McDavid,EDM,C,0.904552,36,36,22,53,75,2.08,3.0,99.0,36.0,23:49,,,,24-8-4,0.75,52,2027,12,2026-12-16,2026-12-17 15:18,Point machine | Shot volume | Winning team,Leads... 
+leon_draisaitl_edm,2,10.0,↑10,Leon Draisaitl,EDM,C,0.521734,36,36,29,31,60,1.67,12.0,127.0,29.0,22:21,,,,24-8-4,0.75,52,2027,12,2026-12-16,2026-12-17 15:18,Point machine | Power-play threat | Winning team,"60 points in 36 games (1.67 PTS/GP), 12 power-play goals, and a +29 rating for a .750 team."
+cutter_gauthier_ana,3,3.0,↑3,Cutter Gauthier,ANA,LW,0.377558,35,36,29,13,42,1.2,14.0,145.0,-3.0,18:54,,,,17-16-3,0.515,37,2027,12,2026-12-16,2026-12-17 15:18,Goal scorer | Power-play threat | Shot volume,"Leads his club's scoring with 29 goals and 42 points in 35 games, including 14 power-play goals on 145 shots."
+kirill_kaprizov_min,4,-2.0,↓2,Kirill Kaprizov,MIN,LW,0.320421,34,36,21,31,52,1.53,8.0,90.0,25.0,21:33,,,,23-7-6,0.767,52,2027,12,2026-12-16,2026-12-17 15:18,,
+jack_hughes_njd,5,-1.0,↓1,Jack Hughes,NJD,C,0.319292,34,34,16,32,48,1.41,2.0,125.0,19.0,20:35,,,,25-9-0,0.735,50,2027,12,2026-12-16,2026-12-17 15:18,,
+evan_bouchard_edm,6,1.0,↑1,Evan Bouchard,EDM,D,0.280063,36,36,13,39,52,1.44,3.0,93.0,32.0,25:30,,,,24-8-4,0.75,52,2027,12,2026-12-16,2026-12-17 15:18,,
+sebastian_aho_car,7,-6.0,↓6,Sebastian Aho,CAR,F,0.263626,33,33,18,27,45,1.36,7.0,91.0,17.0,19:38,,,,26-4-3,0.867,55,2027,12,2026-12-16,2026-12-17 15:18,,
+macklin_celebrini_sjs,8,0.0,–,Macklin Celebrini,SJS,F,0.222124,36,38,15,36,51,1.42,5.0,134.0,0.0,22:11,,,,17-18-3,0.486,37,2027,12,2026-12-16,2026-12-17 15:18,,
+mikko_rantanen_dal,9,4.0,↑4,Mikko Rantanen,DAL,RW,0.147802,32,32,17,25,42,1.31,5.0,70.0,14.0,20:03,,,,20-10-2,0.667,42,2027,12,2026-12-16,2026-12-17 15:18,,
+jason_robertson_dal,10,1.0,↑1,Jason Robertson,DAL,LW,0.144295,32,32,17,24,41,1.28,4.0,108.0,18.0,19:42,,,,20-10-2,0.667,42,2027,12,2026-12-16,2026-12-17 15:18,,
+jesper_wallstedt_min,11,18.0,↑18,Jesper Wallstedt,MIN,G,0.138686,30,36,1,0,1,0.03,,,,,20.0,0.91,2.27,23-7-6,0.767,52,2027,12,2026-12-16,2026-12-17 15:18,,"20 wins, .910 SV% in 30 of 36 team games, team at .767 W%"
+kyle_connor_wpg,12,-2.0,↓2,Kyle Connor,WPG,LW,0.133306,36,36,25,19,44,1.22,8.0,145.0,9.0,21:52,,,,17-14-5,0.548,39,2027,12,2026-12-16,2026-12-17 15:18,,Team's 17-14-5 record trails Jason Robertson's 20-10-2 despite more points
+matthew_tkachuk_fla,13,-8.0,↓8,Matthew Tkachuk,FLA,LW,0.10494,33,35,8,32,40,1.21,2.0,76.0,2.0,17:49,,,,20-10-5,0.667,45,2027,12,2026-12-16,2026-12-17 15:18,,"Only 8 goals versus Jason Robertson's 17, despite similar point totals"
+jack_eichel_veg,14,-5.0,↓5,Jack Eichel,VEG,C,0.103751,35,35,13,29,42,1.2,3.0,101.0,-5.0,21:08,,,,19-8-8,0.704,46,2027,12,2026-12-16,2026-12-17 15:18,,Lower plus-minus (-5) and 1.20 PTS/GP trail Jason Robertson's +18 and 1.28
+jake_oettinger_dal,15,3.0,↑3,Jake Oettinger,DAL,G,0.1022,26,32,0,0,0,0.0,,,,,18.0,0.908,2.13,20-10-2,0.667,42,2027,12,2026-12-16,2026-12-17 15:18,,18 wins and .908 SV% in 26 of 32 team games
+nikita_kucherov_tbl,16,4.0,↑4,Nikita Kucherov,TBL,RW,0.080586,26,33,10,23,33,1.27,4.0,76.0,8.0,20:35,,,,18-11-4,0.621,40,2027,12,2026-12-16,2026-12-17 15:18,,
+mitch_marner_veg,17,0.0,–,Mitch Marner,VEG,RW,0.077683,33,35,6,33,39,1.18,2.0,77.0,-3.0,21:04,,,,19-8-8,0.704,46,2027,12,2026-12-16,2026-12-17 15:18,,
+pyotr_kochetkov_car,18,,NEW,Pyotr Kochetkov,CAR,G,0.072477,20,33,0,1,1,0.05,,,,,17.0,0.913,1.75,26-4-3,0.867,55,2027,12,2026-12-16,2026-12-17 15:18,,
+quinn_hughes_min,19,9.0,↑9,Quinn Hughes,MIN,D,0.067398,30,36,8,30,38,1.27,2.0,81.0,17.0,28:03,,,,23-7-6,0.767,52,2027,12,2026-12-16,2026-12-17 15:18,,
+david_pastrnak_bos,20,-6.0,↓6,David Pastrňák,BOS,RW,0.066941,27,33,11,22,33,1.22,3.0,89.0,2.0,19:33,,,,19-13-1,0.594,39,2027,12,2026-12-16,2026-12-17 15:18,,
+andrei_svechnikov_car,21,,NEW,Andrei Svechnikov,CAR,RW,0.06307,31,33,15,12,27,0.87,7.0,87.0,14.0,17:11,,,,26-4-3,0.867,55,2027,12,2026-12-16,2026-12-17 15:18,,
+tim_stutzle_ott,22,5.0,↑5,Tim Stützle,OTT,LW,0.062108,36,36,19,22,41,1.14,2.0,79.0,11.0,21:10,,,,22-9-5,0.71,49,2027,12,2026-12-16,2026-12-17 15:18,,
+logan_stankoven_car,23,,NEW,Logan Stankoven,CAR,C,0.055388,32,33,13,17,30,0.94,1.0,95.0,26.0,16:31,,,,26-4-3,0.867,55,2027,12,2026-12-16,2026-12-17 15:18,,
+mark_scheifele_wpg,24,-9.0,↓9,Mark Scheifele,WPG,C,0.053329,36,36,13,28,41,1.14,3.0,76.0,12.0,21:38,,,,17-14-5,0.548,39,2027,12,2026-12-16,2026-12-17 15:18,,
+jackson_blake_car,25,-2.0,↓2,Jackson Blake,CAR,RW,0.053041,33,33,14,22,36,1.09,3.0,85.0,23.0,17:54,,,,26-4-3,0.867,55,2027,12,2026-12-16,2026-12-17 15:18,,
+andrei_vasilevskiy_tbl,26,,NEW,Andrei Vasilevskiy,TBL,G,0.052938,25,33,0,1,1,0.04,,,,,13.0,0.897,2.46,18-11-4,0.621,40,2027,12,2026-12-16,2026-12-17 15:18,,
+spencer_knight_chi,27,,NEW,Spencer Knight,CHI,G,0.051138,26,34,0,0,0,0.0,,,,,10.0,0.884,3.54,12-20-2,0.375,26,2027,12,2026-12-16,2026-12-17 15:18,,
+logan_thompson_wsh,28,,NEW,Logan Thompson,WSH,G,0.049266,24,31,0,1,1,0.04,,,,,14.0,0.891,2.86,18-13-0,0.581,36,2027,12,2026-12-16,2026-12-17 15:18,,
+nikolaj_ehlers_car,29,,NEW,Nikolaj Ehlers,CAR,LW,0.046755,25,33,7,16,23,0.92,2.0,63.0,11.0,16:04,,,,26-4-3,0.867,55,2027,12,2026-12-16,2026-12-17 15:18,,
+juuse_saros_nsh,30,,NEW,Juuse Saros,NSH,G,0.046691,26,34,0,0,0,0.0,,,,,12.0,0.907,2.69,17-10-7,0.63,41,2027,12,2026-12-16,2026-12-17 15:18,,

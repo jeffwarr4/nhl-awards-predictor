@@ -1,14 +1,14 @@
 {
-  "status": "PASS",
+  "status": "WARN",
   "sport": "NHL",
   "season": 2027,
-  "week": 11,
-  "stats_through": "2026-12-09",
-  "as_of": "2026-12-10",
-  "checked_utc": "2026-12-10 15:18",
+  "week": 12,
+  "stats_through": "2026-12-16",
+  "as_of": "2026-12-17",
+  "checked_utc": "2026-12-17 15:19",
   "board": {
-    "week": 11,
-    "updated_utc": "2026-12-10 15:18"
+    "week": 12,
+    "updated_utc": "2026-12-17 15:18"
   },
   "thresholds": {
     "FRESHNESS_MAX_LAG_DAYS": 1,
@@ -23,28 +23,33 @@
     {
       "name": "freshness",
       "status": "PASS",
-      "summary": "Stats through 2026-12-09; the NHL's last completed games 2026-12-09 (lag 1 d)",
+      "summary": "Stats through 2026-12-16; the NHL's last completed games 2026-12-16 (lag 1 d)",
       "messages": [
         {
           "level": "PASS",
-          "text": "Stats through 2026-12-09; the NHL's last completed games 2026-12-09."
+          "text": "Stats through 2026-12-16; the NHL's last completed games 2026-12-16."
         }
       ],
       "details": {
-        "as_of": "2026-12-10",
+        "as_of": "2026-12-17",
         "lag_days": 1,
-        "stats_through": "2026-12-09",
-        "independent_last_game": "2026-12-09"
+        "stats_through": "2026-12-16",
+        "independent_last_game": "2026-12-16"
       }
     },
     {
       "name": "exclusions",
       "status": "PASS",
-      "summary": "424 excluded (min_team_game_share 341, goalie_on_skater_page 81, league_average_row 2); 0 unconfigured",
-      "messages": [],
+      "summary": "431 excluded (min_team_game_share 348, goalie_on_skater_page 81, league_average_row 2); 0 unconfigured",
+      "messages": [
+        {
+          "level": "INFO",
+          "text": "Last week's No. 16 Nathan MacKinnon (COL) left the pool by rule: min_team_game_share (MIN_TEAM_GAME_SHARE 0.6)."
+        }
+      ],
       "details": {
         "counts": {
-          "min_team_game_share": 341,
+          "min_team_game_share": 348,
           "goalie_on_skater_page": 81,
           "league_average_row": 2
         },
@@ -53,258 +58,26 @@
     },
     {
       "name": "coverage",
-      "status": "PASS",
-      "summary": "15 leaders: 14 OK, 1 RULE",
-      "messages": [],
-      "details": {
-        "leaders": [
-          {
-            "stat": "Points",
-            "pos": 1,
-            "leader": "Connor McDavid",
-            "team": "EDM",
-            "value": 70,
-            "status": "OK",
-            "note": "rank 3",
-            "match": "name+team",
-            "model_name": "Connor McDavid"
-          },
-          {
-            "stat": "Points",
-            "pos": 2,
-            "leader": "Leon Draisaitl",
-            "team": "EDM",
-            "value": 57,
-            "status": "OK",
-            "note": "rank 12",
-            "match": "name+team",
-            "model_name": "Leon Draisaitl"
-          },
-          {
-            "stat": "Points",
-            "pos": 3,
-            "leader": "Kirill Kaprizov",
-            "team": "MIN",
-            "value": 51,
-            "status": "OK",
-            "note": "rank 2",
-            "match": "name+team",
-            "model_name": "Kirill Kaprizov"
-          },
-          {
-            "stat": "Points",
-            "pos": 4,
-            "leader": "Evan Bouchard",
-            "team": "EDM",
-            "value": 49,
-            "status": "OK",
-            "note": "rank 7",
-            "match": "name+team",
-            "model_name": "Evan Bouchard"
-          },
-          {
-            "stat": "Points",
-            "pos": 5,
-            "leader": "Jack Hughes",
-            "team": "NJD",
-            "value": 46,
-            "status": "OK",
-            "note": "rank 4",
-            "match": "name+team",
-            "model_name": "Jack Hughes"
-          },
-          {
-            "stat": "Goals",
-            "pos": 1,
-            "leader": "Leon Draisaitl",
-            "team": "EDM",
-            "value": 28,
-            "status": "OK",
-            "note": "rank 12",
-            "match": "name+team",
-            "model_name": "Leon Draisaitl"
-          },
-          {
-            "stat": "Goals",
-            "pos": 2,
-            "leader": "Cutter Gauthier",
-            "team": "ANA",
-            "value": 25,
-            "status": "OK",
-            "note": "rank 6",
-            "match": "name+team",
-            "model_name": "Cutter Gauthier"
-          },
-          {
-            "stat": "Goals",
-            "pos": 3,
-            "leader": "Kyle Connor",
-            "team": "WPG",
-            "value": 23,
-            "status": "OK",
-            "note": "rank 10",
-            "match": "name+team",
-            "model_name": "Kyle Connor"
-          },
-          {
-            "stat": "Goals",
-            "pos": 4,
-            "leader": "Kirill Kaprizov",
-            "team": "MIN",
-            "value": 20,
-            "status": "OK",
-            "note": "rank 2",
-            "match": "name+team",
-            "model_name": "Kirill Kaprizov"
-          },
-          {
-            "stat": "Goals",
-            "pos": 5,
-            "leader": "Artturi Lehkonen",
-            "team": "COL",
-            "value": 20,
-            "status": "OK",
-            "note": "rank 48",
-            "match": "name+team",
-            "model_name": "Artturi Lehkonen"
-          },
-          {
-            "stat": "Save %",
-            "pos": 1,
-            "leader": "Linus Ullmark",
-            "team": "OTT",
-            "value": 0.932,
-            "status": "RULE",
-            "note": "excluded by rule: min_team_game_share",
-            "match": "name+team",
-            "model_name": "Linus Ullmark"
-          },
-          {
-            "stat": "Save %",
-            "pos": 2,
-            "leader": "Joel Hofer",
-            "team": "STL",
-            "value": 0.922,
-            "status": "OK",
-            "note": "rank 45",
-            "match": "name+team",
-            "model_name": "Joel Hofer"
-          },
-          {
-            "stat": "Save %",
-            "pos": 3,
-            "leader": "Ilya Sorokin",
-            "team": "NYI",
-            "value": 0.918,
-            "status": "OK",
-            "note": "rank 60",
-            "match": "name+team",
-            "model_name": "Ilya Sorokin"
-          },
-          {
-            "stat": "Save %",
-            "pos": 4,
-            "leader": "Jake Oettinger",
-            "team": "DAL",
-            "value": 0.913,
-            "status": "OK",
-            "note": "rank 18",
-            "match": "name+team",
-            "model_name": "Jake Oettinger"
-          },
-          {
-            "stat": "Save %",
-            "pos": 5,
-            "leader": "Pyotr Kochetkov",
-            "team": "CAR",
-            "value": 0.913,
-            "status": "OK",
-            "note": "rank 33",
-            "match": "name+team",
-            "model_name": "Pyotr Kochetkov"
-          }
-        ],
-        "leader_games": [
-          [
-            "Connor McDavid",
-            33,
-            33
-          ],
-          [
-            "Leon Draisaitl",
-            33,
-            33
-          ],
-          [
-            "Kirill Kaprizov",
-            33,
-            33
-          ],
-          [
-            "Evan Bouchard",
-            33,
-            33
-          ],
-          [
-            "Jack Hughes",
-            32,
-            32
-          ],
-          [
-            "Leon Draisaitl",
-            33,
-            33
-          ],
-          [
-            "Cutter Gauthier",
-            31,
-            31
-          ],
-          [
-            "Kyle Connor",
-            33,
-            33
-          ],
-          [
-            "Kirill Kaprizov",
-            33,
-            33
-          ],
-          [
-            "Artturi Lehkonen",
-            31,
-            31
-          ],
-          [
-            "Linus Ullmark",
-            19,
-            19
-          ],
-          [
-            "Joel Hofer",
-            22,
-            22
-          ],
-          [
-            "Ilya Sorokin",
-            21,
-            21
-          ],
-          [
-            "Jake Oettinger",
-            24,
-            24
-          ],
-          [
-            "Pyotr Kochetkov",
-            18,
-            18
-          ]
-        ],
-        "counts": {
-          "OK": 14,
-          "RULE": 1
+      "status": "WARN",
+      "summary": "No leaders checked",
+      "messages": [
+        {
+          "level": "WARN",
+          "text": "Independent source unavailable for Points: HTTP 400. Coverage not checked for that stat."
+        },
+        {
+          "level": "WARN",
+          "text": "Independent source unavailable for Goals: HTTP 400. Coverage not checked for that stat."
+        },
+        {
+          "level": "WARN",
+          "text": "Independent source unavailable for Save %: HTTP 400. Coverage not checked for that stat."
         }
+      ],
+      "details": {
+        "leaders": [],
+        "leader_games": [],
+        "counts": {}
       }
     }
   ]

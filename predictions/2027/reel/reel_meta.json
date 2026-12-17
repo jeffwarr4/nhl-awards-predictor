@@ -1,66 +1,65 @@
 {
   "sport": "nhl",
   "season": 2027,
-  "through_week": 11,
-  "stats_through": "2026-12-09",
-  "story_type": "new_no1",
-  "hook": "No. 21 → No. 1 in 5 weeks",
-  "reason": "Sebastian Aho took over No. 1 (was No. 8 last week)",
+  "through_week": 12,
+  "stats_through": "2026-12-16",
+  "story_type": "back_to_no1",
+  "hook": "Back on top",
+  "reason": "Connor McDavid is back at No. 1 (was No. 3 last week; No. 1 earlier this season)",
   "player": {
-    "player_name": "Sebastian Aho",
-    "team": "CAR",
-    "position": "F",
-    "player_key": "sebastian_aho_car"
+    "player_name": "Connor McDavid",
+    "team": "EDM",
+    "position": "C",
+    "player_key": "connor_mcdavid_edm"
   },
-  "prev_rank": 8,
+  "prev_rank": 3,
   "cur_rank": 1,
-  "season_ranks": "Week 5: No. 11, Week 6: No. 21, Week 7: No. 2, Week 8: No. 5, Week 9: No. 2, Week 10: No. 8",
-  "compare_week": 6,
+  "season_ranks": "Week 5: No. 1, Week 6: No. 1, Week 7: No. 1, Week 8: No. 1, Week 9: No. 1, Week 10: No. 2, Week 11: No. 3",
+  "compare_week": 11,
   "stat_chips": [
     {
-      "label": "CAR record",
-      "value": "12-3-2 → 23-4-3"
+      "label": "EDM record",
+      "value": "22-7-4 → 24-8-4"
+    },
+    {
+      "label": "Goals / game",
+      "value": "0.58 → 0.61"
     },
     {
       "label": "Assists / game",
-      "value": "0.71 → 0.83"
-    },
-    {
-      "label": "Points / game",
-      "value": "1.24 → 1.37"
+      "value": "1.55 → 1.47"
     }
   ],
-  "question": "Can Aho hold off Kaprizov at No. 1?",
+  "question": "Can McDavid hold off Draisaitl for the top spot?",
   "script_frame": {
-    "window": "the last five weeks (Week 6 to Week 11), his last 13 games",
-    "start_rank": 21,
-    "driver": "player",
-    "opener": "Here's why.",
+    "window": "the last week (Week 11 to Week 12), his last three games",
+    "start_rank": 3,
+    "driver": "unclear",
+    "opener": "The reason?",
     "crossed": [
-      "Seth Jones",
-      "Cutter Gauthier",
-      "Roman Josi"
+      "Kirill Kaprizov",
+      "Sebastian Aho"
     ],
     "milestone": "hold No. 1",
-    "milestone_player": "Kirill Kaprizov"
+    "milestone_player": "Leon Draisaitl"
   },
   "first_draft_problems": [],
   "rewritten": false,
   "captions": [],
-  "instagram_caption": "Can Aho hold off Kaprizov at No. 1? Sebastian Aho climbed from No. 21 to No. 1 on our Hart Trophy board in five weeks. Full board at stingercollectibles.com.",
+  "instagram_caption": "Can McDavid hold off Draisaitl for the top spot? Connor McDavid climbed from No. 3 to No. 1 on our Hart Trophy board in one week. Full board at stingercollectibles.com.",
   "hashtags": [
     "#StingerNHL",
-    "#SebastianAho",
+    "#ConnorMcDavid",
     "#HartTrophy",
-    "#LetsGoCanes",
+    "#LetsGoOilers",
     "#NHL"
   ],
   "script_model": "claude-opus-5-5",
-  "script_words": 50,
+  "script_words": 48,
   "warnings": [],
   "video": "reel_latest.mp4",
   "duration_s": 21,
   "release_tag": "reel-latest",
-  "release_asset": "nhl_reel_2027_wk11.mp4",
-  "updated_utc": "2026-12-10 15:19"
+  "release_asset": "nhl_reel_2027_wk12.mp4",
+  "updated_utc": "2026-12-17 15:19"
 }

@@ -1,0 +1,11 @@
+player_key,rank,rank_delta,movement,player_name,team,position,model_score,games,team_games,goals,assists,points,ppg,pp_goals,shots,plus_minus,atoi,goalie_wins,save_pct,gaa,team_record,team_win_pct,team_points,season,week,stats_through,updated_utc,chips,why_blurb
+connor_mcdavid_edm,1,2,↑2,Connor McDavid,EDM,C,0.904552,36,36,22,53,75,2.08,3,99,36,23:49,,,,24-8-4,0.75,52,2027,12,2026-12-16,2026-12-17 15:18,,
+leon_draisaitl_edm,2,10,↑10,Leon Draisaitl,EDM,C,0.521734,36,36,29,31,60,1.67,12,127,29,22:21,,,,24-8-4,0.75,52,2027,12,2026-12-16,2026-12-17 15:18,,
+cutter_gauthier_ana,3,3,↑3,Cutter Gauthier,ANA,LW,0.377558,35,36,29,13,42,1.2,14,145,-3,18:54,,,,17-16-3,0.515,37,2027,12,2026-12-16,2026-12-17 15:18,,
+kirill_kaprizov_min,4,-2,↓2,Kirill Kaprizov,MIN,LW,0.320421,34,36,21,31,52,1.53,8,90,25,21:33,,,,23-7-6,0.767,52,2027,12,2026-12-16,2026-12-17 15:18,,
+jack_hughes_njd,5,-1,↓1,Jack Hughes,NJD,C,0.319292,34,34,16,32,48,1.41,2,125,19,20:35,,,,25-9-0,0.735,50,2027,12,2026-12-16,2026-12-17 15:18,,
+evan_bouchard_edm,6,1,↑1,Evan Bouchard,EDM,D,0.280063,36,36,13,39,52,1.44,3,93,32,25:30,,,,24-8-4,0.75,52,2027,12,2026-12-16,2026-12-17 15:18,,
+sebastian_aho_car,7,-6,↓6,Sebastian Aho,CAR,F,0.263626,33,33,18,27,45,1.36,7,91,17,19:38,,,,26-4-3,0.867,55,2027,12,2026-12-16,2026-12-17 15:18,,
+macklin_celebrini_sjs,8,0,–,Macklin Celebrini,SJS,F,0.222124,36,38,15,36,51,1.42,5,134,0,22:11,,,,17-18-3,0.486,37,2027,12,2026-12-16,2026-12-17 15:18,,
+mikko_rantanen_dal,9,4,↑4,Mikko Rantanen,DAL,RW,0.147802,32,32,17,25,42,1.31,5,70,14,20:03,,,,20-10-2,0.667,42,2027,12,2026-12-16,2026-12-17 15:18,,
+jason_robertson_dal,10,1,↑1,Jason Robertson,DAL,LW,0.144295,32,32,17,24,41,1.28,4,108,18,19:42,,,,20-10-2,0.667,42,2027,12,2026-12-16,2026-12-17 15:18,,
