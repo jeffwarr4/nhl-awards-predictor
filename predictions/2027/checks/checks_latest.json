@@ -2,13 +2,13 @@
   "status": "WARN",
   "sport": "NHL",
   "season": 2027,
-  "week": 12,
-  "stats_through": "2026-12-16",
-  "as_of": "2026-12-17",
-  "checked_utc": "2026-12-17 15:19",
+  "week": 13,
+  "stats_through": "2026-12-22",
+  "as_of": "2026-12-24",
+  "checked_utc": "2026-12-24 15:18",
   "board": {
-    "week": 12,
-    "updated_utc": "2026-12-17 15:18"
+    "week": 13,
+    "updated_utc": "2026-12-24 15:18"
   },
   "thresholds": {
     "FRESHNESS_MAX_LAG_DAYS": 1,
@@ -23,34 +23,34 @@
     {
       "name": "freshness",
       "status": "PASS",
-      "summary": "Stats through 2026-12-16; the NHL's last completed games 2026-12-16 (lag 1 d)",
+      "summary": "Stats through 2026-12-22; the NHL's last completed games 2026-12-22 (lag 1 d)",
       "messages": [
         {
           "level": "PASS",
-          "text": "Stats through 2026-12-16; the NHL's last completed games 2026-12-16."
+          "text": "Stats through 2026-12-22; the NHL's last completed games 2026-12-22."
         }
       ],
       "details": {
-        "as_of": "2026-12-17",
+        "as_of": "2026-12-24",
         "lag_days": 1,
-        "stats_through": "2026-12-16",
-        "independent_last_game": "2026-12-16"
+        "stats_through": "2026-12-22",
+        "independent_last_game": "2026-12-22"
       }
     },
     {
       "name": "exclusions",
       "status": "PASS",
-      "summary": "431 excluded (min_team_game_share 348, goalie_on_skater_page 81, league_average_row 2); 0 unconfigured",
+      "summary": "436 excluded (min_team_game_share 350, goalie_on_skater_page 84, league_average_row 2); 0 unconfigured",
       "messages": [
         {
           "level": "INFO",
-          "text": "Last week's No. 16 Nathan MacKinnon (COL) left the pool by rule: min_team_game_share (MIN_TEAM_GAME_SHARE 0.6)."
+          "text": "Last week's No. 18 Pyotr Kochetkov (CAR) left the pool by rule: goalie_on_skater_page (goalie rows come from the goalies page nan)."
         }
       ],
       "details": {
         "counts": {
-          "min_team_game_share": 348,
-          "goalie_on_skater_page": 81,
+          "min_team_game_share": 350,
+          "goalie_on_skater_page": 84,
           "league_average_row": 2
         },
         "unconfigured": []
